@@ -1,5 +1,3 @@
-# CheckFix — 95% project progress, UI 100%
-
 CheckFix is a Windows Forms PC parts inventory and repair workspace. The interface uses a soft neumorphic style and covers CPU, GPU, motherboard, RAM, cooler, SSD, PSU, PC case, fans, and peripherals.
 
 ## Open in Visual Studio
