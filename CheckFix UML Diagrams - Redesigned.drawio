@@ -1,0 +1,283 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" version="25.0.3" type="device">
+  <diagram id="checkfix-use-case-redesigned" name="Use Case Diagram">
+    <mxGraphModel dx="1800" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="uc-system" value="CheckFix Equipment Checkout and Maintenance" style="swimlane;startSize=36;rounded=0;html=1;whiteSpace=wrap;container=1;collapsible=0;strokeColor=#315B85;strokeWidth=2;fillColor=#FFFFFF;fontColor=#1D2D43;fontStyle=1;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="350" y="30" width="1400" height="1000" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-manager" value="Admin / Equipment Manager" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FFFFFF;strokeColor=#243B53;strokeWidth=2;fontColor=#243B53;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="55" y="65" width="145" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-staff" value="Staff" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FFFFFF;strokeColor=#243B53;strokeWidth=2;fontColor=#243B53;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="80" y="850" width="95" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-authorized-user" value="Authorized User" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FFFFFF;strokeColor=#243B53;strokeWidth=2;fontColor=#243B53;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="195" y="455" width="120" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-accounts" value="Manage staff accounts" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#A9771B;strokeWidth=2;fillColor=#FFF3DC;fontColor=#5A4318;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="uc-system">
+          <mxGeometry x="470" y="90" width="300" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-policies" value="Set checkout and borrowing policies" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#A9771B;strokeWidth=2;fillColor=#FFF3DC;fontColor=#5A4318;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="uc-system">
+          <mxGeometry x="470" y="175" width="300" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-inventory" value="Manage equipment catalog and stock" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#A9771B;strokeWidth=2;fillColor=#FFF3DC;fontColor=#5A4318;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="uc-system">
+          <mxGeometry x="470" y="260" width="300" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-login" value="Sign in" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#315B85;strokeWidth=2;fillColor=#EAF2FA;fontColor=#1D2D43;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="uc-system">
+          <mxGeometry x="470" y="350" width="300" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-borrower" value="Register borrower" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#315B85;strokeWidth=2;fillColor=#EAF2FA;fontColor=#1D2D43;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="uc-system">
+          <mxGeometry x="470" y="420" width="300" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-reservation" value="Create reservation request" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#315B85;strokeWidth=2;fillColor=#EAF2FA;fontColor=#1D2D43;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="uc-system">
+          <mxGeometry x="470" y="490" width="300" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-process-reservation" value="Approve or decline reservation" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#315B85;strokeWidth=2;fillColor=#EAF2FA;fontColor=#1D2D43;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="uc-system">
+          <mxGeometry x="470" y="560" width="300" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-checkout" value="Check out equipment" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#315B85;strokeWidth=2;fillColor=#EAF2FA;fontColor=#1D2D43;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="uc-system">
+          <mxGeometry x="470" y="630" width="300" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-return" value="Record return and condition&lt;br&gt;(damaged return can open work order)" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#315B85;strokeWidth=2;fillColor=#EAF2FA;fontColor=#1D2D43;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="uc-system">
+          <mxGeometry x="470" y="700" width="300" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-payment" value="Record late-fee payment" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#315B85;strokeWidth=2;fillColor=#EAF2FA;fontColor=#1D2D43;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="uc-system">
+          <mxGeometry x="470" y="770" width="300" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-maintenance" value="Report or manage maintenance work" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#315B85;strokeWidth=2;fillColor=#EAF2FA;fontColor=#1D2D43;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="uc-system">
+          <mxGeometry x="470" y="840" width="300" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-reports" value="View or export reports" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#315B85;strokeWidth=2;fillColor=#EAF2FA;fontColor=#1D2D43;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="uc-system">
+          <mxGeometry x="470" y="910" width="300" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-validate" value="Verify borrower eligibility and&lt;br&gt;equipment availability / dates" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#387D70;strokeWidth=2;fillColor=#E8F5F1;fontColor=#194C44;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="uc-system">
+          <mxGeometry x="1060" y="505" width="320" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-slip" value="Generate checkout slip" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#387D70;strokeWidth=2;fillColor=#E8F5F1;fontColor=#194C44;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="uc-system">
+          <mxGeometry x="1060" y="630" width="320" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-fee" value="Calculate late fee" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#387D70;strokeWidth=2;fillColor=#E8F5F1;fontColor=#194C44;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="uc-system">
+          <mxGeometry x="1060" y="700" width="320" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-receipt" value="Generate payment receipt" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#387D70;strokeWidth=2;fillColor=#E8F5F1;fontColor=#194C44;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="uc-system">
+          <mxGeometry x="1060" y="770" width="320" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="gen-manager-user" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;strokeColor=#243B53;strokeWidth=1.5;exitX=0.55;exitY=1;exitPerimeter=1;entryX=0.5;entryY=0;entryPerimeter=1;" edge="1" parent="1" source="actor-manager" target="actor-authorized-user">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gen-staff-user" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;strokeColor=#243B53;strokeWidth=1.5;exitX=0.55;exitY=0;exitPerimeter=1;entryX=0.5;entryY=1;entryPerimeter=1;" edge="1" parent="1" source="actor-staff" target="actor-authorized-user">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="manager-assoc-0" value="" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;strokeColor=#A9771B;strokeWidth=1.5;exitX=1;exitY=0.2;exitPerimeter=1;entryX=0;entryY=0.5;entryPerimeter=1;" edge="1" parent="1" source="actor-manager" target="uc-accounts">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="manager-assoc-1" value="" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;strokeColor=#A9771B;strokeWidth=1.5;exitX=1;exitY=0.5;exitPerimeter=1;entryX=0;entryY=0.5;entryPerimeter=1;" edge="1" parent="1" source="actor-manager" target="uc-policies">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="manager-assoc-2" value="" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;strokeColor=#A9771B;strokeWidth=1.5;exitX=1;exitY=0.8;exitPerimeter=1;entryX=0;entryY=0.5;entryPerimeter=1;" edge="1" parent="1" source="actor-manager" target="uc-inventory">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="user-assoc-0" value="" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;strokeColor=#657B91;strokeWidth=1.4;exitX=1;exitY=0.03;exitPerimeter=1;entryX=0;entryY=0.5;entryPerimeter=1;" edge="1" parent="1" source="actor-authorized-user" target="uc-login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="user-assoc-1" value="" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;strokeColor=#657B91;strokeWidth=1.4;exitX=1;exitY=0.15;exitPerimeter=1;entryX=0;entryY=0.5;entryPerimeter=1;" edge="1" parent="1" source="actor-authorized-user" target="uc-borrower">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="user-assoc-2" value="" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;strokeColor=#657B91;strokeWidth=1.4;exitX=1;exitY=0.27;exitPerimeter=1;entryX=0;entryY=0.5;entryPerimeter=1;" edge="1" parent="1" source="actor-authorized-user" target="uc-reservation">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="user-assoc-3" value="" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;strokeColor=#657B91;strokeWidth=1.4;exitX=1;exitY=0.39;exitPerimeter=1;entryX=0;entryY=0.5;entryPerimeter=1;" edge="1" parent="1" source="actor-authorized-user" target="uc-process-reservation">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="user-assoc-4" value="" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;strokeColor=#657B91;strokeWidth=1.4;exitX=1;exitY=0.51;exitPerimeter=1;entryX=0;entryY=0.5;entryPerimeter=1;" edge="1" parent="1" source="actor-authorized-user" target="uc-checkout">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="user-assoc-5" value="" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;strokeColor=#657B91;strokeWidth=1.4;exitX=1;exitY=0.63;exitPerimeter=1;entryX=0;entryY=0.5;entryPerimeter=1;" edge="1" parent="1" source="actor-authorized-user" target="uc-return">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="user-assoc-6" value="" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;strokeColor=#657B91;strokeWidth=1.4;exitX=1;exitY=0.75;exitPerimeter=1;entryX=0;entryY=0.5;entryPerimeter=1;" edge="1" parent="1" source="actor-authorized-user" target="uc-payment">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="user-assoc-7" value="" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;strokeColor=#657B91;strokeWidth=1.4;exitX=1;exitY=0.87;exitPerimeter=1;entryX=0;entryY=0.5;entryPerimeter=1;" edge="1" parent="1" source="actor-authorized-user" target="uc-maintenance">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="user-assoc-8" value="" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;strokeColor=#657B91;strokeWidth=1.4;exitX=1;exitY=0.99;exitPerimeter=1;entryX=0;entryY=0.5;entryPerimeter=1;" edge="1" parent="1" source="actor-authorized-user" target="uc-reports">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="include-reservation-validation" value="«include»" style="edgeStyle=none;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#387D70;strokeWidth=1.4;fontColor=#28685F;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitPerimeter=1;entryX=0;entryY=0.16;entryPerimeter=1;" edge="1" parent="1" source="uc-reservation" target="uc-validate">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="include-approval-validation" value="«include»" style="edgeStyle=none;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#387D70;strokeWidth=1.4;fontColor=#28685F;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitPerimeter=1;entryX=0;entryY=0.5;entryPerimeter=1;" edge="1" parent="1" source="uc-process-reservation" target="uc-validate">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="include-checkout-validation" value="«include»" style="edgeStyle=none;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#387D70;strokeWidth=1.4;fontColor=#28685F;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitPerimeter=1;entryX=0;entryY=0.84;entryPerimeter=1;" edge="1" parent="1" source="uc-checkout" target="uc-validate">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="include-checkout-slip" value="«include»" style="edgeStyle=none;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#387D70;strokeWidth=1.4;fontColor=#28685F;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitPerimeter=1;entryX=0;entryY=0.5;entryPerimeter=1;" edge="1" parent="1" source="uc-checkout" target="uc-slip">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="include-return-fee" value="«include»" style="edgeStyle=none;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#387D70;strokeWidth=1.4;fontColor=#28685F;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitPerimeter=1;entryX=0;entryY=0.5;entryPerimeter=1;" edge="1" parent="1" source="uc-return" target="uc-fee">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="include-payment-receipt" value="«include»" style="edgeStyle=none;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#387D70;strokeWidth=1.4;fontColor=#28685F;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitPerimeter=1;entryX=0;entryY=0.5;entryPerimeter=1;" edge="1" parent="1" source="uc-payment" target="uc-receipt">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-note" value="Borrowers are registered profiles, not login actors.&lt;br&gt;Staff and managers can use the shared checkout, return, payment, maintenance, and reporting functions." style="shape=note;whiteSpace=wrap;html=1;size=18;fillColor=#F7F9FC;strokeColor=#A8B7C8;fontColor=#40556D;fontSize=12;align=left;verticalAlign=middle;spacing=8;" vertex="1" parent="uc-system">
+          <mxGeometry x="1060" y="875" width="430" height="90" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="checkfix-class-redesigned" name="Class Diagram">
+    <mxGraphModel dx="1850" dy="1180" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1850" pageHeight="1180" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="class-title" value="CheckFix Domain Class Diagram" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontColor=#1D2D43;fontSize=22;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="10" width="760" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="class-user" value="&lt;div style='background-color:#315B85;color:#ffffff;text-align:center;font-weight:bold;font-size:14px;padding:6px;'&gt;UserAccount&lt;/div&gt;&lt;div style='padding:5px 7px 5px 7px;line-height:1.25;'&gt;+ UserId: string&lt;br&gt;+ Username: string&lt;br&gt;+ DisplayName: string&lt;br&gt;+ Role: string&lt;br&gt;+ Department: string&lt;br&gt;+ BorrowerId: string&lt;br&gt;+ IsActive: bool&lt;br&gt;- passwordSalt: byte[]&lt;br&gt;- passwordHash: byte[]&lt;/div&gt;&lt;hr style='margin:2px 4px;'&gt;&lt;div style='padding:2px 7px 5px 7px;line-height:1.25;'&gt;+ VerifyPassword(candidate: string): bool&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#315B85;strokeWidth=2;fontColor=#1D2D43;fontSize=11;align=left;verticalAlign=top;spacing=0;overflow=hidden;" vertex="1" parent="1">
+          <mxGeometry x="30" y="55" width="300" height="255" as="geometry" />
+        </mxCell>
+        <mxCell id="class-borrower" value="&lt;div style='background-color:#315B85;color:#ffffff;text-align:center;font-weight:bold;font-size:14px;padding:6px;'&gt;Borrower&lt;/div&gt;&lt;div style='padding:5px 7px 5px 7px;line-height:1.25;'&gt;+ BorrowerId: string&lt;br&gt;+ FullName: string&lt;br&gt;+ DepartmentOrClass: string&lt;br&gt;+ Email: string&lt;br&gt;+ Phone: string&lt;br&gt;+ BorrowingLimit: int&lt;br&gt;+ ActiveCheckoutCount: int&lt;br&gt;+ OverdueItemCount: int&lt;br&gt;+ ActiveReservationCount: int&lt;br&gt;+ HasUnresolvedDamage: bool&lt;br&gt;+ IsActive: bool&lt;br&gt;+ CanBorrow: bool&lt;/div&gt;&lt;hr style='margin:2px 4px;'&gt;&lt;div style='padding:2px 7px 5px 7px;line-height:1.25;'&gt;+ RecordCheckout(quantity: int): void&lt;br&gt;+ RecordReturn(quantity, overdue, damage): void&lt;br&gt;+ Suspend(reason: string): void&lt;br&gt;+ Reinstate(reason: string): void&lt;br&gt;+ UpdateProfile(...): void&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#315B85;strokeWidth=2;fontColor=#1D2D43;fontSize=11;align=left;verticalAlign=top;spacing=0;overflow=hidden;" vertex="1" parent="1">
+          <mxGeometry x="640" y="45" width="330" height="310" as="geometry" />
+        </mxCell>
+        <mxCell id="class-reservation" value="&lt;div style='background-color:#315B85;color:#ffffff;text-align:center;font-weight:bold;font-size:14px;padding:6px;'&gt;ReservationRecord&lt;/div&gt;&lt;div style='padding:5px 7px 5px 7px;line-height:1.25;'&gt;+ RequestId: string&lt;br&gt;+ AssetTag: string&lt;br&gt;+ BorrowerId: string&lt;br&gt;+ PickupDate: DateTime&lt;br&gt;+ ReturnDate: DateTime&lt;br&gt;+ Status: string&lt;br&gt;+ Quantity: int&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#315B85;strokeWidth=2;fontColor=#1D2D43;fontSize=11;align=left;verticalAlign=top;spacing=0;overflow=hidden;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="330" width="330" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="class-loan" value="&lt;div style='background-color:#315B85;color:#ffffff;text-align:center;font-weight:bold;font-size:14px;padding:6px;'&gt;LoanRecord&lt;/div&gt;&lt;div style='padding:5px 7px 5px 7px;line-height:1.25;'&gt;+ CheckoutId: string&lt;br&gt;+ AssetTag: string&lt;br&gt;+ BorrowerId: string&lt;br&gt;+ CheckoutDate: DateTime&lt;br&gt;+ DueDate: DateTime&lt;br&gt;+ IssuingStaff: string&lt;br&gt;+ CheckoutCondition: string&lt;br&gt;+ ReservationId: string&lt;br&gt;+ Quantity: int&lt;br&gt;+ Status: string&lt;br&gt;+ ReturnDate: DateTime?&lt;br&gt;+ ReturnCondition: string&lt;br&gt;+ Penalty: decimal&lt;br&gt;+ OverdueDays: int&lt;br&gt;+ AmountPaid: decimal&lt;br&gt;+ OutstandingPenalty: decimal&lt;br&gt;+ ReceiptId: string&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#315B85;strokeWidth=2;fontColor=#1D2D43;fontSize=11;align=left;verticalAlign=top;spacing=0;overflow=hidden;" vertex="1" parent="1">
+          <mxGeometry x="300" y="410" width="350" height="330" as="geometry" />
+        </mxCell>
+        <mxCell id="class-equipment" value="&lt;div style='background-color:#315B85;color:#ffffff;text-align:center;font-weight:bold;font-size:14px;padding:6px;'&gt;EquipmentItem&lt;/div&gt;&lt;div style='padding:5px 7px 5px 7px;line-height:1.25;'&gt;+ AssetTag: string&lt;br&gt;+ Name: string&lt;br&gt;+ Description: string&lt;br&gt;+ Category: string&lt;br&gt;+ Brand: string&lt;br&gt;+ Model: string&lt;br&gt;+ SerialNumber: string&lt;br&gt;+ PurchaseDate: DateTime&lt;br&gt;+ Cost: decimal&lt;br&gt;+ WarrantyExpiry: string&lt;br&gt;+ Location: string&lt;br&gt;+ Condition: string&lt;br&gt;+ Status: string&lt;br&gt;+ Quantity: int&lt;br&gt;+ PhotoPath: string&lt;br&gt;+ LastAdjustmentReason: string&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#315B85;strokeWidth=2;fontColor=#1D2D43;fontSize=11;align=left;verticalAlign=top;spacing=0;overflow=hidden;" vertex="1" parent="1">
+          <mxGeometry x="640" y="790" width="330" height="310" as="geometry" />
+        </mxCell>
+        <mxCell id="class-payment" value="&lt;div style='background-color:#315B85;color:#ffffff;text-align:center;font-weight:bold;font-size:14px;padding:6px;'&gt;PaymentRecord&lt;/div&gt;&lt;div style='padding:5px 7px 5px 7px;line-height:1.25;'&gt;+ PaymentId: string&lt;br&gt;+ CheckoutId: string&lt;br&gt;+ Amount: decimal&lt;br&gt;+ Method: string&lt;br&gt;+ ReceivedBy: string&lt;br&gt;+ PaymentDate: DateTime&lt;br&gt;+ Note: string&lt;br&gt;+ ReceiptNumber: string&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#315B85;strokeWidth=2;fontColor=#1D2D43;fontSize=11;align=left;verticalAlign=top;spacing=0;overflow=hidden;" vertex="1" parent="1">
+          <mxGeometry x="20" y="365" width="220" height="205" as="geometry" />
+        </mxCell>
+        <mxCell id="class-reminder" value="&lt;div style='background-color:#315B85;color:#ffffff;text-align:center;font-weight:bold;font-size:14px;padding:6px;'&gt;ReminderRecord&lt;/div&gt;&lt;div style='padding:5px 7px 5px 7px;line-height:1.25;'&gt;+ ReminderId: string&lt;br&gt;+ CheckoutId: string&lt;br&gt;+ RecordedAt: DateTime&lt;br&gt;+ RecordedBy: string&lt;br&gt;+ Method: string&lt;br&gt;+ Details: string&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#315B85;strokeWidth=2;fontColor=#1D2D43;fontSize=11;align=left;verticalAlign=top;spacing=0;overflow=hidden;" vertex="1" parent="1">
+          <mxGeometry x="20" y="700" width="220" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="class-inventory-event" value="&lt;div style='background-color:#315B85;color:#ffffff;text-align:center;font-weight:bold;font-size:14px;padding:6px;'&gt;InventoryEvent&lt;/div&gt;&lt;div style='padding:5px 7px 5px 7px;line-height:1.25;'&gt;+ EventId: string&lt;br&gt;+ AssetTag: string&lt;br&gt;+ EventType: string&lt;br&gt;+ QuantityDelta: int&lt;br&gt;+ FromLocation: string&lt;br&gt;+ ToLocation: string&lt;br&gt;+ Reason: string&lt;br&gt;+ RecordedBy: string&lt;br&gt;+ RecordedAt: DateTime&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#315B85;strokeWidth=2;fontColor=#1D2D43;fontSize=11;align=left;verticalAlign=top;spacing=0;overflow=hidden;" vertex="1" parent="1">
+          <mxGeometry x="1450" y="650" width="330" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="class-workorder" value="&lt;div style='background-color:#315B85;color:#ffffff;text-align:center;font-weight:bold;font-size:14px;padding:6px;'&gt;WorkOrder&lt;/div&gt;&lt;div style='padding:5px 7px 5px 7px;line-height:1.25;'&gt;+ WorkOrderId: string&lt;br&gt;+ AssetTag: string&lt;br&gt;+ Issue: string&lt;br&gt;+ AssignedTo: string&lt;br&gt;+ ReportedOn: DateTime&lt;br&gt;+ ScheduledDate: DateTime?&lt;br&gt;+ CompletedDate: DateTime?&lt;br&gt;+ Status: string&lt;br&gt;+ Cost: decimal&lt;br&gt;+ WorkPerformed: string&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#315B85;strokeWidth=2;fontColor=#1D2D43;fontSize=11;align=left;verticalAlign=top;spacing=0;overflow=hidden;" vertex="1" parent="1">
+          <mxGeometry x="1450" y="900" width="330" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="class-note" value="Role values: Admin / Equipment Manager or Staff.&lt;br&gt;Borrowers are separate profiles and do not sign in.&lt;br&gt;Transaction staff names are stored as text; the MySQL schema declares no foreign-key constraints." style="shape=note;whiteSpace=wrap;html=1;size=18;fillColor=#F7F9FC;strokeColor=#A8B7C8;fontColor=#40556D;fontSize=12;align=left;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="55" width="300" height="185" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-borrower-reservation" value="" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;strokeColor=#657B91;strokeWidth=1.6;exitX=1;exitY=0.75;entryX=0;entryY=0.25;" edge="1" parent="1" source="class-borrower" target="class-reservation">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-equipment-reservation" value="" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;strokeColor=#657B91;strokeWidth=1.6;exitX=1;exitY=0.18;entryX=0;entryY=0.85;" edge="1" parent="1" source="class-equipment" target="class-reservation">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-borrower-loan" value="" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;strokeColor=#657B91;strokeWidth=1.6;exitX=0;exitY=0.95;entryX=1;entryY=0.18;" edge="1" parent="1" source="class-borrower" target="class-loan">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-equipment-loan" value="" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;strokeColor=#657B91;strokeWidth=1.6;exitX=0;exitY=0.18;entryX=1;entryY=0.88;" edge="1" parent="1" source="class-equipment" target="class-loan">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-reservation-loan" value="" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;strokeColor=#657B91;strokeWidth=1.6;exitX=0;exitY=0.55;entryX=1;entryY=0.48;" edge="1" parent="1" source="class-reservation" target="class-loan">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-loan-payment" value="" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;strokeColor=#657B91;strokeWidth=1.6;exitX=0;exitY=0.28;entryX=1;entryY=0.5;" edge="1" parent="1" source="class-loan" target="class-payment">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-loan-reminder" value="" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;strokeColor=#657B91;strokeWidth=1.6;exitX=0;exitY=0.82;entryX=1;entryY=0.48;" edge="1" parent="1" source="class-loan" target="class-reminder">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-equipment-event" value="" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;strokeColor=#657B91;strokeWidth=1.6;exitX=1;exitY=0.28;entryX=0;entryY=0.5;" edge="1" parent="1" source="class-equipment" target="class-inventory-event">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-equipment-workorder" value="" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;strokeColor=#657B91;strokeWidth=1.6;exitX=1;exitY=0.72;entryX=0;entryY=0.5;" edge="1" parent="1" source="class-equipment" target="class-workorder">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-label-br" value="borrowerId" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#40556D;fontSize=10;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="995" y="285" width="90" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-mult-br-1" value="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#40556D;fontSize=10;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="950" y="255" width="30" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-mult-br-many" value="0..*" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#40556D;fontSize=10;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="355" width="45" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-label-er" value="assetTag" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#40556D;fontSize=10;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="610" width="75" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-mult-er-1" value="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#40556D;fontSize=10;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="950" y="810" width="30" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-mult-er-many" value="0..*" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#40556D;fontSize=10;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="485" width="45" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-label-bl" value="borrowerId" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#40556D;fontSize=10;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="600" y="365" width="75" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-mult-bl-1" value="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#40556D;fontSize=10;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="610" y="335" width="30" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-mult-bl-many" value="0..*" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#40556D;fontSize=10;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="610" y="405" width="45" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-label-el" value="assetTag" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#40556D;fontSize=10;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="600" y="755" width="75" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-mult-el-1" value="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#40556D;fontSize=10;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="610" y="790" width="30" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-mult-el-many" value="0..*" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#40556D;fontSize=10;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="610" y="725" width="45" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-label-rl" value="reservationId" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#40556D;fontSize=10;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="840" y="465" width="100" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-mult-rl-res" value="0..1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#40556D;fontSize=10;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="390" width="45" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-mult-rl-loan" value="0..1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#40556D;fontSize=10;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="610" y="485" width="45" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-label-lp" value="checkoutId" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#40556D;fontSize=10;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="242" y="445" width="60" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-mult-lp-1" value="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#40556D;fontSize=10;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="275" y="435" width="25" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-mult-lp-many" value="0..*" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#40556D;fontSize=10;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="235" y="455" width="45" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-label-lr" value="checkoutId" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#40556D;fontSize=10;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="242" y="675" width="60" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-mult-lr-1" value="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#40556D;fontSize=10;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="275" y="660" width="25" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-mult-lr-many" value="0..*" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#40556D;fontSize=10;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="235" y="690" width="45" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-label-ei" value="assetTag" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#40556D;fontSize=10;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1195" y="710" width="75" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-mult-ei-1" value="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#40556D;fontSize=10;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="950" y="825" width="25" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-mult-ei-many" value="0..*" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#40556D;fontSize=10;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1405" y="715" width="45" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-label-ew" value="assetTag" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#40556D;fontSize=10;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1195" y="950" width="75" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-mult-ew-1" value="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#40556D;fontSize=10;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="950" y="965" width="25" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-mult-ew-many" value="0..*" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#40556D;fontSize=10;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1405" y="980" width="45" height="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
