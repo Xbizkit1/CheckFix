@@ -1,52 +1,48 @@
-CheckFix is a Windows Forms PC parts inventory and repair workspace. The interface uses a soft neumorphic style and covers CPU, GPU, motherboard, RAM, cooler, SSD, PSU, PC case, fans, and peripherals.
+# CheckFix PC Parts Retail and Repair
 
-## Open in Visual Studio
+CheckFix is a C# WinForms prototype for a PC parts retail store and repair shop, based on *Project 8: PC Parts Buy and Repair*. It replaces the former checkout/borrowing workflow with point of sale, customer buyback, and customer device repair workflows.
 
-Open `CheckFix.slnx`. The project uses the existing `net10.0-windows` target. Main and module screens have Windows Forms designer partial files. Open `Form1.cs [Design]` for the main dashboard, `FeatureFormBase.cs [Design]` for the shared module layout, and any named module `.cs [Design]` file to view its inherited layout. Entry and note dialogs are also designer-backed.
+## Demo accounts
 
-## Forms and implemented workflows
+All demo accounts use password `checkfix123`:
 
-- **Overview:** `Form1` — stock, repair, active checkout and overdue summary; navigation and project progress.
-- **User management and borrower registration:** `UserManagementForm` — managers create and manage staff accounts and policies; staff register borrower profiles. Borrowers do not have system logins, and the optional borrower-management module has been removed. Passwords are salted and hashed before storage.
-- **PC parts inventory:** `EquipmentInventoryForm` — full component details, optional photo, add/edit, retire, quantity adjustments, transfers, lost/recovered items, and a persistent event history with reasons.
-- **Reservations / checkouts:** `ReservationCheckoutForm` — search/filter parts, request dates and quantity, check overlap and limits, approve/decline/cancel, issue with condition and staff, and produce a receipt.
-- **Payments / receipts:** `PaymentManagementForm` — record full or partial staff-entered payments against calculated late fees, track payment method and receiver, show remaining balances, and preview/print payment receipts or checkout slips. This records payments; it does not charge a card or connect to a payment provider.
-- **Returns / issues:** `ReturnConditionForm` — return condition and accessories, late days and configured fee, optional photo, damage workflow, review and resolution. Staff can log overdue reminder method/details; the app records reminders but does not send them automatically.
-- **Repair work orders:** `MaintenanceManagementForm` — report, schedule, start, cancel and complete repairs with work notes and cost; keep affected equipment unavailable until repair is completed.
-- **Reports:** `ReportsDashboardForm` — inventory by status, category, and location; date-range activity summaries; maintenance schedule and history; overdue reminders; and filtered CSV export.
-- **Designer-backed dialogs:** `PartEntryForm`, `PartIssueForm`, `TeamMemberEntryForm`, `ReservationRequestForm`, and `IssueNoteForm`.
+| Username | Role | Main access |
+| --- | --- | --- |
+| `manager` | Admin / Shop Manager | Team access, catalog, supplier/restock, policies, reports, sales, buyback, customers, repairs |
+| `staff` | Cashier / Sales Staff | POS, buybacks, customer/device registration, repair intake and quote recording |
+| `tech` | Technician | Assigned repair tickets, diagnostics, parts requests, job progress and quality checks |
 
-The catalog has 20 seeded PC components and peripherals. The original eight products use locally stored product photos; 12 additional demo products have locally stored illustrative component images. The inventory table displays thumbnails when a photo is supplied; new or edited records may omit the photo. Image source pages and illustration notes are listed in `Assets/ProductImages/SOURCES.md`.
+## Implemented prototype workflows
 
-## MySQL storage
+- **Catalog and stock:** product/SKU, category, brand/model, key specifications, serial number(s), cost, editable retail price, condition, warranty text, location, stock quantity, reorder threshold, photos, and inventory history.
+- **POS:** multi-line cart, per-unit serial capture, available-stock and repair-reservation validation, discount, configured tax, cash/card/digital wallet/store credit, stock deduction, saved unit-cost snapshots, item warranties, printable receipt preview, and receipt reprint from sales history.
+- **Buyback:** customer, component, serial number, condition grade, agreed value, cash or store-credit payout and test result. A tested, non-defective item is added to stock; untested items remain out of the catalog.
+- **Customers and devices:** customer profiles, store credit and customer-owned PC/laptop records.
+- **Repair intake and service:** device intake and accessories, diagnostic fee, technician assignment, findings, parts request, labor estimate, recorded customer decision and approval channel/note, inventory allocation only after approval, waiting-for-parts queue with automatic allocation on restock, quality checklist, ready-for-pickup state, full payment capture, invoice, service-warranty expiry and printable receipt.
+- **Customer and supplier history:** customer details with device, sales, buyback and repair history; supplier-linked restock log with quantity, cost, date and staff member.
+- **Suppliers and reporting:** supplier registration, restock with cost/quantity history, configurable shop tax/markup/labor/reorder/service-warranty policies, date-filtered sales/profit/buyback/repair reports, turnaround/workload and low-stock/job alerts, and CSV export.
+- **Access and storage:** manager, cashier and technician roles; optional MySQL persistence with transactions and in-memory demo fallback. Existing checkout-era role names are normalized to the new shop roles when loaded.
+- **Shared data-entry UI:** catalog add/edit, staff/customer registration, shop policy edits, maintenance reports, reservation/checkout/payment details, and note prompts all use the same designer-backed neumorphic `EntryDialogForm`, with text, password, dropdown, numeric, date, multiline, and image-path fields.
 
-The project uses `MySqlConnector` and `MySqlPersistence` for connection checks, schema creation, loading, and transactional saves. Create the database once in MySQL:
+## Run the project
 
-```sql
-CREATE DATABASE checkfix CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-```
-
-Set the `CHECKFIX_MYSQL` environment variable to a connection string before launching Visual Studio, for example:
+Open `CheckFix.slnx` in Visual Studio. The project currently targets `net10.0-windows` with WinForms. MySQL is optional; create a database and set `CHECKFIX_MYSQL`, for example:
 
 ```text
 Server=localhost;Port=3306;Database=checkfix;User ID=checkfix_app;Password=YOUR_PASSWORD;
 ```
 
-The app creates its tables at startup, including `payments`, `inventory_events`, and `reminders`, loads saved records, and saves a transactionally consistent snapshot when module windows close and when the app exits normally. Payment records refer to a checkout and store amount, method, staff receiver, date, and note. Inventory events retain acquisition, transfer, adjustment/write-off, retirement, lost, and recovery actions. Reminder records retain the checkout, date, staff member, method, and details. If MySQL is not configured, it uses demo data in memory. If configured MySQL is unreachable, it warns and continues temporarily in memory. Snapshot saving is intended for one desktop writer at a time; it is not safe for concurrent app instances.
+The app creates/migrates the required tables at startup and persists the current snapshot on close. Snapshot mode is intended for one app writer at a time. Without MySQL, changes are in-memory and reset when the app closes.
 
-The storage code follows the reference ZIP's separation pattern: `Interface/ICheckFixRepository.cs` defines the storage contract, `DBContext/MySqlCheckFixContext.cs` selects MySQL startup/loading behavior, `Helpers/MySqlHelpers.cs` reads connection settings, and `Services/CheckFixManager.cs` provides app operations with `Services/InMemoryCheckFixRepository.cs` as fallback.
+## Prototype boundaries
 
-## Progress
+- Quote approval records who confirmed, how, when and any note. It is a staff-entered record; there is no customer portal or digital signature.
+- Supplier restocks are recorded against suppliers, but purchase orders, split tender and an external payment gateway are outside this desktop prototype.
+- This change was compile-checked. The MySQL migration and live printer preview still need a runtime walkthrough in the target Windows/MySQL setup.
+- The old checkout/borrower classes remain in the codebase for migration compatibility, but are no longer the intended workflow.
 
-- **Overall project: 95% (prototype milestone).** Core desktop workflows are connected through shared records, with role-aware navigation, validation, status transitions, sample data, and optional MySQL persistence. The overview adapts its summary tiles to the available width, reports uncommitted stock and active reservations, shows per-part available units, highlights the active workspace, and explains empty catalog searches.
-- **UI/design: 100%.** Forms share a refreshed light palette, the main workspace uses a contrasting navigation rail with active-section highlighting, and the catalog cards surface stock availability and empty search results.
-- **Verification:** `dotnet build CheckFix.slnx --no-restore` succeeds with zero warnings and zero errors.
-- **Remaining for full delivery:** runtime verification against a provisioned MySQL server, safe multi-instance concurrency, fuller server-side role authorization, automated workflow tests, and final deployment/documentation. If MySQL is not configured, records reset when the app closes; the 95% label describes prototype implementation, not production readiness.
+## Build
 
-## Build and MySQL verification
-
-The solution builds with `dotnet build CheckFix.slnx --no-restore` (0 warnings, 0 errors). No local MySQL server was available in the development environment, so database connection and round-trip behavior still need to be verified on a machine configured with MySQL and `CHECKFIX_MYSQL`.
-
-## Demo accounts
-
-Use `manager` or `staff` with password `checkfix123`, and choose the matching role at sign-in. Borrower profiles are registered by staff and do not have sign-in accounts. Accounts created in the app persist when MySQL is configured; otherwise they last only for that app session.
+```powershell
+dotnet build CheckFix\CheckFix.csproj --no-restore
+```

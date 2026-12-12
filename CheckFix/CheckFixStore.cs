@@ -35,7 +35,8 @@ public static class CheckFixStore
         if (seeded) return;
         seeded = true;
         Users.Add(new("U-001", "manager", "checkfix123", "Alex Morgan", "Admin / Equipment Manager", "Parts Operations"));
-        Users.Add(new("U-002", "staff", "checkfix123", "Jordan Lee", "Staff", "PC Build Lab"));
+        Users.Add(new("U-002", "staff", "checkfix123", "Jordan Lee", "Cashier / Sales Staff", "Sales Counter"));
+        Users.Add(new("U-003", "tech", "checkfix123", "Casey Park", "Technician", "Repair Bench"));
         Borrowers.Add(new("TEAM-1001", "Morgan Lee", "PC Build Lab", "morgan.lee@example.org", "555-0101", 3));
         Borrowers.Add(new("TEAM-1002", "Jamie Rivera", "Repair Bench", "jamie.rivera@example.org", "555-0102", 2));
         Borrowers.Add(new("TEAM-1003", "Taylor Brooks", "Parts Desk", "taylor.brooks@example.org", "555-0103", 4));
@@ -50,10 +51,17 @@ public static class CheckFixStore
         Parts.Add(new("PSU-7002", "Corsair RM850x Shift", "850W 80+ Gold modular PSU", "PSU", "Corsair", "RM850x Shift", "COR-RM850-07", new DateTime(2024,12,19), 159m, "2027-12-19", "Power shelf G1", "Good", "Reserved", 2, "Assets/ProductImages/corsair-rm850x-shift.jpg"));
         Parts.Add(new("CASE-8005", "Lian Li Lancool 216", "ATX airflow mid tower", "PC Case", "Lian Li", "216RX", "LL-216-05", new DateTime(2025,5,10), 99m, "2027-05-10", "Case rack H1", "Good", "Available", 2, "Assets/ProductImages/lian-li-lancool-216.jpg"));
         AddExpandedProducts();
-        Reservations.Add(new("R-1001", "PSU-7002", "TEAM-1001", DateTime.Today.AddDays(4), DateTime.Today.AddDays(6), "Approved"));
-        Checkouts.Add(new("C-2001", "GPU-2040", "TEAM-1001", DateTime.Today.AddDays(-2), DateTime.Today.AddDays(5), "Alex Morgan", "Good"));
-        Borrowers[0].RecordCheckout();
-        WorkOrders.Add(new("M-001", "CL-5001", "Cooling fan bearing noise", "Repair Bench", "Reported"));
+        Parts.Clear();
+        Parts.Add(new("CPU-1001", "AMD Ryzen 7 7800X3D", "8-core AM5 desktop processor", "CPU", "AMD", "7800X3D", "AMD-78X3D-01", new DateTime(2025,1,12), 449m, "36 months", "CPU shelf A1", "Brand New", "In Stock", 3, "Assets/ProductImages/ryzen-7-7800x3d.jpg"));
+        Parts.Add(new("GPU-2040", "MSI GeForce RTX 4070 SUPER", "12GB graphics card", "GPU", "MSI", "Ventus 2X", "MSI-4070S-08", new DateTime(2025,2,6), 699m, "36 months", "GPU shelf B2", "Brand New", "In Stock", 1, "Assets/ProductImages/msi-rtx-4070-super.jpg"));
+        Parts.Add(new("MB-3012", "MSI MAG B650 Tomahawk WiFi", "AM5 ATX motherboard", "Motherboard", "MSI", "B650 Tomahawk", "MSI-B650-22", new DateTime(2024,11,14), 219m, "36 months", "Motherboard shelf C1", "Open Box", "In Stock", 2, "Assets/ProductImages/msi-mag-b650-tomahawk-wifi.png"));
+        Parts.Add(new("RAM-4032", "G.Skill Trident Z5 Neo 32GB", "DDR5 6000 2x16GB kit", "RAM", "G.Skill", "F5-6000J3038F16GX2", "GSK-32-6000-03", new DateTime(2025,4,2), 119m, "Lifetime", "Memory shelf D1", "Brand New", "In Stock", 5, "Assets/ProductImages/gskill-trident-z5-neo.jpg"));
+        Parts.Add(new("CL-5001", "DeepCool AK620 CPU cooler", "Dual tower air cooler", "Cooler", "DeepCool", "AK620", "DPC-AK620-10", new DateTime(2024,9,22), 65m, "24 months", "Repair bench", "Refurbished", "In Stock", 1, "Assets/ProductImages/deepcool-ak620.png"));
+        Parts.Add(new("SSD-6002", "Samsung 990 PRO 2TB", "M.2 NVMe PCIe 4.0 SSD", "Storage", "Samsung", "MZ-V9P2T0", "SAM-990P-02", new DateTime(2025,3,21), 169m, "60 months", "Storage shelf F1", "Brand New", "In Stock", 4, "Assets/ProductImages/samsung-990-pro-2tb.jpg"));
+        Parts.Add(new("PSU-7002", "Corsair RM850x Shift", "850W 80+ Gold modular PSU", "PSU", "Corsair", "RM850x Shift", "COR-RM850-07", new DateTime(2024,12,19), 159m, "36 months", "Power shelf G1", "Used/Tested", "In Stock", 2, "Assets/ProductImages/corsair-rm850x-shift.jpg"));
+        Parts.Add(new("CASE-8005", "Lian Li Lancool 216", "ATX airflow mid tower", "Case", "Lian Li", "216RX", "LL-216-05", new DateTime(2025,5,10), 99m, "24 months", "Case rack H1", "Open Box", "In Stock", 2, "Assets/ProductImages/lian-li-lancool-216.jpg"));
+        AddExpandedProducts();
+        ShopStore.EnsureSeeded();
     }
     public static void AddExpandedProducts()
     {
@@ -154,7 +162,7 @@ public sealed class UserAccount
 
     public UserAccount(string userId, string username, string password, string displayName, string role, string department)
     {
-        UserId = userId; Username = username; DisplayName = displayName; Role = role; Department = department;
+        UserId = userId; Username = username; DisplayName = displayName; Role = NormalizeRole(role); Department = department;
         salt = RandomNumberGenerator.GetBytes(16);
         passwordHash = Rfc2898DeriveBytes.Pbkdf2(password, salt, 120000, HashAlgorithmName.SHA256, 32);
     }
@@ -162,7 +170,7 @@ public sealed class UserAccount
     internal UserAccount(string userId, string username, string displayName, string role, string department,
         string borrowerId, bool isActive, byte[] passwordSalt, byte[] storedPasswordHash)
     {
-        UserId = userId; Username = username; DisplayName = displayName; Role = role; Department = department;
+        UserId = userId; Username = username; DisplayName = displayName; Role = NormalizeRole(role); Department = department;
         BorrowerId = borrowerId; IsActive = isActive; salt = passwordSalt; passwordHash = storedPasswordHash;
     }
 
@@ -171,6 +179,12 @@ public sealed class UserAccount
         byte[] candidateHash = Rfc2898DeriveBytes.Pbkdf2(candidate, salt, 120000, HashAlgorithmName.SHA256, 32);
         return CryptographicOperations.FixedTimeEquals(passwordHash, candidateHash);
     }
+    private static string NormalizeRole(string role) => role switch
+    {
+        "Admin / Equipment Manager" => "Admin / Shop Manager",
+        "Staff" => "Cashier / Sales Staff",
+        _ => role
+    };
 }
 
 public sealed class EquipmentItem
@@ -191,6 +205,9 @@ public sealed class EquipmentItem
     public int Quantity { get; set; }
     public string PhotoPath { get; set; }
     public string LastAdjustmentReason { get; set; }
+    public decimal RetailPrice { get; set; }
+    public int ReorderThreshold { get; set; } = 2;
+    public string KeySpecs { get; set; } = "";
     public EquipmentItem(string assetTag, string name, string category, string location, string status, string brand, string model)
         : this(assetTag, name, "", category, brand, model, "", DateTime.Today, 0, "", location, "Good", status, 1) { }
     public EquipmentItem(string assetTag, string name, string description, string category, string brand, string model, string serialNumber, DateTime purchaseDate, decimal cost, string warrantyExpiry, string location, string condition, string status, int quantity, string photoPath = "")

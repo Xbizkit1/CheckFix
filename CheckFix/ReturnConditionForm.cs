@@ -10,9 +10,7 @@ namespace CheckFix
         public ReturnConditionForm(string checkoutId, string staffName)
         {
             currentStaff = string.IsNullOrWhiteSpace(staffName) ? "Staff" : staffName;
-            InitializeComponent();
-            if (DesignTime.IsActive) return;
-            CheckFixStore.EnsureSeeded();
+            InitializeComponent(); CheckFixStore.EnsureSeeded();
             ConfigureFeature("PC part returns and condition assessment", "Assess active shared checkouts, record accessories and condition, calculate late days and fees, and resolve reported issues.", "Return in good condition", "Return with damage", "Review / resolve issue");
             AddTextColumns("Checkout", "Asset SKU", "PC part", "Borrower", "Due", "Checkout condition", "Return condition", "Accessories", "Issue notes", "Status", "Actual return", "Overdue days", "Late fee", "Photo", "Resolution");
             RefreshRows();
@@ -21,7 +19,7 @@ namespace CheckFix
                 int index = CheckFixStore.Checkouts.ToList().FindIndex(c => c.CheckoutId == checkoutId);
                 if (index >= 0 && index < RecordsGrid.Rows.Count) { RecordsGrid.CurrentCell = RecordsGrid.Rows[index].Cells[0]; RecordsGrid.Rows[index].Selected = true; }
             }
-            PrimaryButton.Click += (s, e) => ReturnPart(false); SecondaryButton.Click += (s, e) => ReturnPart(true); TertiaryButton.Click += (s, e) => ReviewIssue();
+            PrimaryButton.Click += (s,e) => ReturnPart(false); SecondaryButton.Click += (s,e) => ReturnPart(true); TertiaryButton.Click += (s,e) => ReviewIssue();
             ContextMenuStrip menu = new ContextMenuStrip();
             menu.Items.Add("Record overdue reminder", null, RecordReminder);
             menu.Items.Add("View reminder history", null, ViewReminders);
@@ -124,11 +122,6 @@ namespace CheckFix
             }
             else MessageBox.Show(this, "Condition: " + loan.ReturnCondition + "\nAccessories: " + loan.Accessories + "\nIssue: " + loan.IssueNotes + "\nResolution: " + loan.IssueResolution + "\nPhoto: " + loan.ReturnPhotoPath + "\nOverdue days: " + loan.OverdueDays + "\nLate fee: " + loan.Penalty.ToString("C2"), "Return details", MessageBoxButtons.OK, MessageBoxIcon.Information);
             RefreshRows();
-        }
-
-        private void ReturnConditionForm_Load(object sender, EventArgs e)
-        {
-
         }
     }
 }

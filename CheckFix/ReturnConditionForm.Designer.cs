@@ -5,32 +5,10 @@ namespace CheckFix
     {
         private void InitializeComponent()
         {
-            SuspendLayout();
-            // 
-            // PrimaryButton
-            // 
-            PrimaryButton.FlatAppearance.BorderSize = 0;
-            // 
-            // SecondaryButton
-            // 
-            SecondaryButton.FlatAppearance.BorderSize = 0;
-            // 
-            // TertiaryButton
-            // 
-            TertiaryButton.FlatAppearance.BorderSize = 0;
-            // 
-            // CloseButton
-            // 
-            CloseButton.FlatAppearance.BorderSize = 0;
-            // 
-            // ReturnConditionForm
-            // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
-            ClientSize = new Size(1120, 720);
-            Name = "ReturnConditionForm";
-            Load += ReturnConditionForm_Load;
-            ResumeLayout(false);
-            PerformLayout();
+            this.SuspendLayout();
+            this.Name = "ReturnConditionForm";
+            ConfigureFeaturePreview("PC part returns and condition assessment", "Record return condition, accessories, late fees, and issue resolutions.", "Return in good condition", "Return with damage", "Review / resolve issue", "Checkout", "Asset SKU", "PC part", "Customer", "Due", "Checkout condition", "Return condition", "Status", "Late fee");
+            this.ResumeLayout(false);
         }
     }
 }

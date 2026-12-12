@@ -1,101 +1,59 @@
-#nullable disable
 namespace CheckFix;
 
-public partial class ReservationRequestForm : Form
+/// <summary>Reservation details rendered in the shared entry form.</summary>
+public class ReservationRequestForm : EntryDialogForm
 {
-    public string AssetTag => (partComboBox.SelectedItem as EquipmentItem)?.AssetTag ?? "";
-    public string PartName => (partComboBox.SelectedItem as EquipmentItem)?.Name ?? "";
-    public int Quantity => Decimal.ToInt32(quantityControl.Value);
-    public string BorrowerId => (borrowerComboBox.SelectedItem as Borrower)?.BorrowerId ?? "";
-    public string Borrower => (borrowerComboBox.SelectedItem as Borrower)?.FullName ?? "";
-    public DateTime PickupDate => pickupPicker.Value.Date;
-    public DateTime ReturnDate => returnPicker.Value.Date;
+    public string AssetTag => Value("part").Split(' ')[0];
+    public string PartName => CheckFixStore.FindPart(AssetTag)?.Name ?? "";
+    public int Quantity => int.TryParse(Value("quantity"), out int quantity) ? quantity : 0;
+    public string BorrowerId => Value("borrower").Split(' ')[0];
+    public string Borrower => CheckFixStore.FindBorrower(BorrowerId)?.FullName ?? "";
+    public DateTime PickupDate => DateTime.TryParse(Value("pickup"), out DateTime date) ? date.Date : DateTime.Today;
+    public DateTime ReturnDate => DateTime.TryParse(Value("return"), out DateTime date) ? date.Date : DateTime.Today;
 
     public ReservationRequestForm()
     {
-        InitializeComponent();
-        NeumorphicTheme.Apply(this);
-        if (DesignTime.IsActive) return;
         CheckFixStore.EnsureSeeded();
-        categoryFilter.Items.Add("All categories"); categoryFilter.Items.AddRange(CheckFixStore.Categories.Cast<object>().ToArray()); categoryFilter.SelectedIndex = 0;
-        locationFilter.Items.Add("All locations"); locationFilter.Items.AddRange(CheckFixStore.Locations.Cast<object>().ToArray()); locationFilter.SelectedIndex = 0;
-        borrowerComboBox.DataSource = CheckFixStore.Borrowers.ToList();
-        borrowerComboBox.DisplayMember = nameof(CheckFix.Borrower.FullName);
-        borrowerComboBox.ValueMember = nameof(CheckFix.Borrower.BorrowerId);
-        categoryFilter.SelectedIndexChanged += (s,e) => RefreshParts();
-        locationFilter.SelectedIndexChanged += (s,e) => RefreshParts();
-        pickupPicker.ValueChanged += (s,e) => RefreshParts();
-        returnPicker.ValueChanged += (s,e) => RefreshParts();
-        partComboBox.SelectedIndexChanged += (s,e) => UpdateQuantityLimit();
-        RefreshParts();
-        UpdateQuantityLimit();
+        DateTime pickup = DateTime.Today, due = DateTime.Today.AddDays(Math.Max(1, Math.Min(2, CheckFixStore.MaximumCheckoutDays)));
+        string[] parts = CheckFixStore.Parts.Where(p => p.Status is not ("Retired" or "Lost" or "Under Maintenance")).Select(p => $"{p.AssetTag} — {p.Name}").ToArray();
+        string[] borrowers = CheckFixStore.Borrowers.Select(b => $"{b.BorrowerId} — {b.FullName}").ToArray();
+        Configure("Create reservation request", new EntryField[]
+        {
+            new("part", "PC part requested — Select the catalog item the borrower needs.", "choice", parts.Length == 0 ? new[] { "No parts available" } : parts),
+            new("quantity", "Number of units — Quantity requested for the reservation.", "number", Minimum: 1, Maximum: 100000, Initial: "1"),
+            new("borrower", "Borrower making the request — Select the person responsible for the reserved part.", "choice", borrowers.Length == 0 ? new[] { "No borrowers registered" } : borrowers),
+            new("pickup", "Requested pickup date — Earliest date the borrower plans to collect the part.", "date", Initial: pickup.ToString("yyyy-MM-dd")),
+            new("return", "Requested return date — Date the borrower plans to return the part.", "date", Initial: due.ToString("yyyy-MM-dd"))
+        });
     }
 
-    private void RefreshParts()
+    protected override bool ValidateEntry()
     {
-        if (partComboBox == null) return;
-        string category = Convert.ToString(categoryFilter.SelectedItem) ?? "All categories";
-        string location = Convert.ToString(locationFilter.SelectedItem) ?? "All locations";
-        var parts = CheckFixStore.Parts.Where(p =>
-            (category == "All categories" || p.Category == category) &&
-            (location == "All locations" || p.Location == location) &&
-            p.Status != "Retired" && p.Status != "Lost" &&
-            HasDateAvailability(p, pickupPicker.Value.Date, returnPicker.Value.Date)).ToList();
-        partComboBox.DataSource = null;
-        partComboBox.DataSource = parts;
-        partComboBox.DisplayMember = nameof(EquipmentItem.Name);
-        partComboBox.ValueMember = nameof(EquipmentItem.AssetTag);
-        UpdateQuantityLimit();
-    }
-
-    private void UpdateQuantityLimit()
-    {
-        if (quantityControl == null) return;
-        int maximum = Math.Max(1, (partComboBox.SelectedItem as EquipmentItem)?.Quantity ?? 1);
-        quantityControl.Maximum = maximum;
-        if (quantityControl.Value > maximum) quantityControl.Value = maximum;
-    }
-
-    private static bool HasDateAvailability(EquipmentItem part, DateTime pickup, DateTime due)
-    {
-        if (part.Status == "Under Maintenance") return false;
-        int occupied = CheckFixStore.Reservations.Where(r => r.AssetTag == part.AssetTag &&
-            (r.Status == "Requested" || r.Status == "Approved") && pickup <= r.ReturnDate && r.PickupDate <= due).Sum(r => r.Quantity);
-        occupied += CheckFixStore.Checkouts.Where(c => c.AssetTag == part.AssetTag && c.Status == "Checked Out" &&
-            pickup <= c.DueDate && c.CheckoutDate <= due).Sum(c => c.Quantity);
-        return part.Quantity > 0 && occupied < part.Quantity;
-    }
-
-    private void saveButton_Click(object sender, EventArgs e)
-    {
-        if (string.IsNullOrWhiteSpace(BorrowerId) || string.IsNullOrWhiteSpace(AssetTag) || Quantity < 1)
+        EquipmentItem? part = CheckFixStore.FindPart(AssetTag);
+        Borrower? borrower = CheckFixStore.FindBorrower(BorrowerId);
+        if (part == null || borrower == null || Quantity < 1 || !borrower.CanBorrow)
         {
-            MessageBox.Show(this, "Choose an available part and borrower.", "Missing reservation details", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            DialogResult = DialogResult.None;
-            return;
+            MessageBox.Show(this, "Choose an available PC part and an eligible borrower.", "Reservation details", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return false;
         }
-        Borrower borrower = CheckFixStore.FindBorrower(BorrowerId);
-        int pendingReservations = CheckFixStore.Reservations.Where(r => r.BorrowerId == BorrowerId && (r.Status == "Requested" || r.Status == "Approved")).Sum(r => r.Quantity);
-        if (borrower == null || !borrower.CanBorrow || borrower.ActiveCheckoutCount + pendingReservations + Quantity > borrower.BorrowingLimit)
+        if (PickupDate < DateTime.Today || ReturnDate <= PickupDate || ReturnDate > DateTime.Today.AddDays(CheckFixStore.MaximumCheckoutDays))
         {
-            MessageBox.Show(this, "This borrower is suspended, at their checkout limit, or has an unresolved damage hold.", "Borrower not eligible", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            DialogResult = DialogResult.None;
-            return;
+            MessageBox.Show(this, "Pickup must be today or later, return must follow pickup, and the dates must fit the checkout policy.", "Reservation dates", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return false;
         }
-        if (PickupDate < DateTime.Today || ReturnDate <= PickupDate)
+        int pending = CheckFixStore.Reservations.Where(r => r.BorrowerId == BorrowerId && (r.Status is "Requested" or "Approved")).Sum(r => r.Quantity);
+        if (borrower.ActiveCheckoutCount + pending + Quantity > borrower.BorrowingLimit)
         {
-            MessageBox.Show(this, "Pickup must be today or later, and return must be after pickup.", "Invalid date range", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            DialogResult = DialogResult.None;
-            return;
+            MessageBox.Show(this, "The borrower would exceed their checkout limit.", "Reservation limit", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return false;
         }
-        if (ReturnDate > DateTime.Today.AddDays(CheckFixStore.MaximumCheckoutDays))
+        int occupied = CheckFixStore.Reservations.Where(r => r.AssetTag == part.AssetTag && (r.Status is "Requested" or "Approved") && PickupDate <= r.ReturnDate && r.PickupDate <= ReturnDate).Sum(r => r.Quantity);
+        occupied += CheckFixStore.Checkouts.Where(c => c.AssetTag == part.AssetTag && c.Status == "Checked Out" && PickupDate <= c.DueDate && c.CheckoutDate <= ReturnDate).Sum(c => c.Quantity);
+        if (part.Status == "Under Maintenance" || occupied + Quantity > part.Quantity)
         {
-            MessageBox.Show(this, "The requested period exceeds the current checkout policy.", "Checkout policy", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            DialogResult = DialogResult.None;
-            return;
+            MessageBox.Show(this, "The selected quantity is unavailable for the requested date range.", "Availability conflict", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return false;
         }
-        DialogResult = DialogResult.OK;
-        Close();
+        return true;
     }
 }
-

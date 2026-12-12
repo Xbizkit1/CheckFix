@@ -40,7 +40,7 @@ namespace CheckFix
             this.NoticeLabel.ForeColor = Color.FromArgb(91, 128, 178);
             this.NoticeLabel.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point);
             this.NoticeLabel.Location = new Point(27, 92);
-            this.NoticeLabel.Text = "";
+            this.NoticeLabel.Text = "PROJECT 95% • UI DESIGN 100% • DEMO DATA";
             this.FilterTextBox.Location = new Point(25, 126);
             this.FilterTextBox.Size = new Size(290, 27);
             this.FilterTextBox.PlaceholderText = "Filter records...";
@@ -87,6 +87,7 @@ namespace CheckFix
             this.Controls.Add(this.RecordsGrid);
             this.Controls.Add(this.CloseButton);
             this.CancelButton = this.CloseButton;
+            ApplyDerivedFormPreview();
             this.ResumeLayout(false);
             this.PerformLayout();
         }

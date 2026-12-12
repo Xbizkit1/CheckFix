@@ -14,6 +14,7 @@ namespace CheckFix
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
+            CheckFixStore.EnsureSeeded();
 
             CheckFixManager manager = MySqlPersistence.IsConfigured
                 ? new CheckFixManager(new MySqlCheckFixContext())
