@@ -9,9 +9,7 @@ namespace CheckFix
         public ReservationCheckoutForm() : this(null) { }
         public ReservationCheckoutForm(UserAccount user)
         {
-            InitializeComponent();
-            if (DesignTime.IsActive) return;
-            CheckFixStore.EnsureSeeded(); currentUser = user;
+            InitializeComponent(); CheckFixStore.EnsureSeeded(); currentUser = user;
             ConfigureFeature("Part reservations and issues", "Live PC part availability, borrower eligibility, date conflict checks, approvals, checkout slips, and status history.", "Create request", "Approve / decline", "Check out / cancel");
             AddTextColumns("Request ID", "Part SKU", "PC part", "Borrower", "Pickup", "Return", "Status", "Checkout", "Due", "Issued by", "Condition", "Qty", "Receipt");
             PrimaryButton.Click += CreateRequest; SecondaryButton.Click += ApproveOrDecline; TertiaryButton.Click += CheckoutOrCancel;

@@ -12,7 +12,6 @@ public partial class Form1 : Form
     private readonly BindingList<WorkOrder> workOrders = CheckFixStore.WorkOrders;
     private readonly UserAccount? signedInUser;
     private readonly Dictionary<string, Image> productImageCache = new(StringComparer.OrdinalIgnoreCase);
-    private readonly HashSet<string> selectedEquipmentTags = new(StringComparer.OrdinalIgnoreCase);
     private EquipmentItem? selectedEquipment;
 
     public Form1() : this(null) { }
@@ -25,8 +24,10 @@ public partial class Form1 : Form
         brandLabel!.ForeColor = Color.White;
         brandSubLabel!.ForeColor = Color.FromArgb(170, 190, 216);
         workspaceLabel!.ForeColor = Color.FromArgb(170, 190, 216);
-        dashboardTab!.Resize += (_, _) => LayoutDashboardMetrics();
+        dashboardTab!.Resize += (_, _) => { LayoutDashboardMetrics(); SizeProductCardHosts(); };
+        equipmentTab!.Resize += (_, _) => SizeProductCardHosts();
         LayoutDashboardMetrics();
+        SizeProductCardHosts();
         if (LicenseManager.UsageMode == LicenseUsageMode.Designtime)
         {
             EquipmentItem preview = new("CPU-1001", "AMD Ryzen 7 7800X3D", "8-core AM5 desktop processor", "CPU", "AMD", "7800X3D", "Preview", DateTime.Today, 449m, "2028-12-31", "CPU shelf A1", "Sealed", "Available", 3);
@@ -40,18 +41,20 @@ public partial class Form1 : Form
         if (user != null)
         {
             Text = "CheckFix PC parts workspace — " + user.DisplayName + " (" + user.Role + ")";
-            bool isManager = user.Role == "Admin / Equipment Manager";
-            navUsers!.Visible = true;
+            bool isManager = user.Role == "Admin / Shop Manager";
+            navUsers!.Visible = isManager;
             navMaintenance!.Visible = true;
             navReturns!.Visible = true;
-            navReports!.Visible = true;
+            navReports!.Visible = isManager;
             navPayments!.Visible = true;
             addEquipmentButton!.Visible = isManager;
             manageInventoryButton!.Visible = isManager;
-            checkoutButton!.Visible = true;
-            returnButton!.Visible = true;
-            sendMaintenanceButton!.Visible = true;
-            completeMaintenanceButton!.Visible = true;
+            checkoutButton!.Visible = false;
+            returnButton!.Visible = false;
+            sendMaintenanceButton!.Visible = false;
+            completeMaintenanceButton!.Visible = false;
+            workspaceTabs!.TabPages.Remove(checkoutTab!);
+            workspaceTabs.TabPages.Remove(maintenanceTab!);
         }
         BindViews();
         RefreshDashboard();
@@ -59,15 +62,16 @@ public partial class Form1 : Form
 
     private void navDashboard_Click(object? sender, EventArgs e) { workspaceTabs.SelectedTab = dashboardTab; SetActiveNavigation(navDashboard); }
     private void navEquipment_Click(object? sender, EventArgs e) { workspaceTabs.SelectedTab = equipmentTab; SetActiveNavigation(navEquipment); }
-    private void navCheckouts_Click(object? sender, EventArgs e) { using (ReservationCheckoutForm form = new ReservationCheckoutForm(signedInUser)) form.ShowDialog(this); RefreshDashboard(); }
-    private void navMaintenance_Click(object? sender, EventArgs e) { using (MaintenanceManagementForm form = new MaintenanceManagementForm()) form.ShowDialog(this); RefreshDashboard(); }
+    private void navCheckouts_Click(object? sender, EventArgs e) { OpenRetail(0); }
+    private void navMaintenance_Click(object? sender, EventArgs e) { OpenRetail(2); }
     private void navUsers_Click(object sender, EventArgs e) { using (UserManagementForm form = new UserManagementForm(signedInUser)) form.ShowDialog(this); RefreshDashboard(); }
-    private void navReturns_Click(object sender, EventArgs e) { using (ReturnConditionForm form = new ReturnConditionForm("", signedInUser?.DisplayName ?? "Staff")) form.ShowDialog(this); RefreshDashboard(); }
-    private void navReports_Click(object sender, EventArgs e) { using (ReportsDashboardForm form = new ReportsDashboardForm()) form.ShowDialog(this); RefreshDashboard(); }
+    private void navReturns_Click(object sender, EventArgs e) { OpenRetail(3); }
+    private void navReports_Click(object sender, EventArgs e) { OpenRetail(5); }
+    private void OpenRetail(int tabIndex) { if (signedInUser == null) return; using RetailOperationsForm form = new(signedInUser, tabIndex); form.ShowDialog(this); RefreshDashboard(); }
     private void navPayments_Click(object? sender, EventArgs e)
     {
         if (signedInUser == null) return;
-        using PaymentManagementForm form = new(signedInUser);
+        using RetailOperationsForm form = new(signedInUser, 1);
         form.ShowDialog(this);
         RefreshDashboard();
     }
@@ -77,7 +81,7 @@ public partial class Form1 : Form
         SetActiveNavigation(workspaceTabs.SelectedTab == equipmentTab ? navEquipment : navDashboard);
     }
 
-    private void SetActiveNavigation(Button active)
+    private void SetActiveNavigation(Button? active)
     {
         Button[] navigation = { navDashboard, navEquipment, navCheckouts, navMaintenance, navUsers, navReturns, navReports, navPayments };
         foreach (Button button in navigation)
@@ -100,21 +104,12 @@ public partial class Form1 : Form
 
     private void RefreshDashboard()
     {
-        availableValue.Text = assets.Where(a => a.Status == "Available").Sum(a =>
-        {
-            int committed = CheckFixStore.Checkouts.Where(c => c.AssetTag == a.AssetTag && c.Status == "Checked Out").Sum(c => c.Quantity)
-                + CheckFixStore.Reservations.Where(r => r.AssetTag == a.AssetTag && (r.Status == "Requested" || r.Status == "Approved") && r.PickupDate <= DateTime.Today && r.ReturnDate >= DateTime.Today).Sum(r => r.Quantity);
-            return Math.Max(0, a.Quantity - committed);
-        }).ToString();
-        List<LoanRecord> visibleLoans = VisibleCheckouts().ToList();
-        int activeIssues = visibleLoans.Where(l => l.Status == "Checked Out").Sum(l => l.Quantity);
-        int currentReservations = CheckFixStore.Reservations
-            .Where(r => (r.Status == "Requested" || r.Status == "Approved") && r.PickupDate <= DateTime.Today && r.ReturnDate >= DateTime.Today)
-            .Sum(r => r.Quantity);
-        checkedOutValue.Text = (activeIssues + currentReservations).ToString();
-        maintenanceValue.Text = assets.Count(a => a.Status == "Under Maintenance").ToString();
-        overdueValue.Text = visibleLoans.Count(l => l.Status == "Checked Out" && l.DueDate.Date < DateTime.Today).ToString();
-        statusLabel.Text = $"PC parts inventory  ·  {assets.Count} part types  ·  {assets.Sum(a => a.Quantity)} units";
+        availableValue.Text = assets.Sum(a => a.Quantity).ToString();
+        checkedOutValue.Text = ShopStore.Sales.Where(s => s.SoldAt.Date == DateTime.Today).Sum(s => s.Total).ToString("C0");
+        maintenanceValue.Text = ShopStore.Repairs.Count(t => t.Status is not ("Completed" or "Cancelled")).ToString();
+        overdueValue.Text = assets.Count(a => a.Quantity <= a.ReorderThreshold).ToString();
+        List<LoanRecord> visibleLoans = new();
+        statusLabel.Text = $"CheckFix retail and repair shop  ·  {assets.Count} products  ·  {ShopStore.Customers.Count} customers  ·  {ShopStore.Repairs.Count} repair tickets";
         dashboardGrid.DataSource = null; dashboardGrid.DataSource = assets;
         equipmentGrid.DataSource = null; equipmentGrid.DataSource = FilteredAssets();
         checkoutGrid.DataSource = null; checkoutGrid.DataSource = visibleLoans;
@@ -134,7 +129,7 @@ public partial class Form1 : Form
         string query = searchBox.Text.Trim();
         string category = categoryFilter.SelectedItem?.ToString() ?? "All part categories";
         return assets.Where(a => (category.StartsWith("All", StringComparison.OrdinalIgnoreCase) || a.Category == category) &&
-            (query.Length == 0 || $"{a.AssetTag} {a.Name} {a.Description} {a.Brand} {a.Model} {a.Category} {a.Location} {a.Status}".Contains(query, StringComparison.OrdinalIgnoreCase))).ToList();
+            (query.Length == 0 || $"{a.AssetTag} {a.Name} {a.Description} {a.Brand} {a.Model} {a.KeySpecs} {a.SerialNumber} {a.Category} {a.Location} {a.Status}".Contains(query, StringComparison.OrdinalIgnoreCase))).ToList();
     }
 
     private static void FormatGrid(DataGridView grid)
@@ -165,8 +160,9 @@ public partial class Form1 : Form
             return;
         }
         EquipmentItem added = dialog.ToEquipmentItem();
+        added.LastAdjustmentReason = string.IsNullOrWhiteSpace(dialog.AcquisitionNote) ? "Acquisition record not provided" : "Acquisition: " + dialog.AcquisitionNote;
         CheckFixManager.CurrentOrInMemory.AddEquipment(added);
-        CheckFixStore.RecordInventoryEvent(added.AssetTag, "Acquisition", added.Quantity, "", added.Location, "Added from overview", signedInUser?.DisplayName ?? "Staff");
+        CheckFixStore.RecordInventoryEvent(added.AssetTag, "Acquisition", added.Quantity, "", added.Location, added.LastAdjustmentReason, signedInUser?.DisplayName ?? "Staff");
         RefreshDashboard();
     }
 
@@ -180,7 +176,7 @@ public partial class Form1 : Form
     private void CheckoutButton_Click(object? sender, EventArgs e)
     {
         var item = SelectedEquipment(checkoutGrid);
-        if (item is null) { MessageBox.Show(this, selectedEquipmentTags.Count > 1 ? "Select exactly one component to issue. Click a selected card again to remove it from the selection." : "Select an available component in the parts catalog first.", "Select equipment", MessageBoxButtons.OK, MessageBoxIcon.Information); return; }
+        if (item is null) { MessageBox.Show(this, "Select an available component in the parts catalog first.", "Select equipment", MessageBoxButtons.OK, MessageBoxIcon.Information); return; }
         if (item.Status != "Available") { MessageBox.Show(this, "Only components marked Available can be issued.", "Unavailable", MessageBoxButtons.OK, MessageBoxIcon.Warning); return; }
         int committed = CheckFixStore.Checkouts.Where(c => c.AssetTag == item.AssetTag && c.Status == "Checked Out").Sum(c => c.Quantity)
             + CheckFixStore.Reservations.Where(r => r.AssetTag == item.AssetTag && (r.Status == "Requested" || r.Status == "Approved") && r.PickupDate <= DateTime.Today && r.ReturnDate >= DateTime.Today).Sum(r => r.Quantity);
@@ -211,8 +207,8 @@ public partial class Form1 : Form
     }
     private void SendMaintenanceButton_Click(object? sender, EventArgs e)
     {
-        EquipmentItem? item = SelectedEquipment(equipmentGrid);
-        if (item is null) { MessageBox.Show(this, selectedEquipmentTags.Count > 1 ? "Select exactly one component to report for repair. Click a selected card again to remove it from the selection." : "Select an asset in the equipment catalog first.", "Select equipment", MessageBoxButtons.OK, MessageBoxIcon.Information); return; }
+        EquipmentItem? item = selectedEquipment;
+        if (item is null) { MessageBox.Show(this, "Select an asset in the equipment catalog first.", "Select equipment", MessageBoxButtons.OK, MessageBoxIcon.Information); return; }
         if (item.Status is "Checked Out" or "Under Maintenance" or "Retired" or "Lost") { MessageBox.Show(this, "Return the part first. It must not already be retired, lost, or under repair.", "Part unavailable", MessageBoxButtons.OK, MessageBoxIcon.Warning); return; }
         string note = PromptText("Describe the part fault:", "Report component repair");
         if (string.IsNullOrWhiteSpace(note)) return;
@@ -232,12 +228,7 @@ public partial class Form1 : Form
     }
     private EquipmentItem? SelectedEquipment(DataGridView grid)
     {
-        if (selectedEquipmentTags.Count == 1)
-        {
-            string tag = selectedEquipmentTags.First();
-            return CheckFixStore.FindPart(tag);
-        }
-        if (selectedEquipmentTags.Count > 1) return null;
+        if (selectedEquipment != null) return selectedEquipment;
         if (grid.CurrentRow?.DataBoundItem is EquipmentItem direct) return direct;
         return selectedEquipment;
     }
@@ -259,9 +250,32 @@ public partial class Form1 : Form
         }
     }
 
+    private void SizeProductCardHosts()
+    {
+        SizeHost(dashboardCards);
+        SizeHost(equipmentCards);
+
+        static void SizeHost(FlowLayoutPanel host)
+        {
+            if (host?.Parent == null) return;
+            host.Width = Math.Max(360, host.Parent.ClientSize.Width - host.Left - 20);
+            host.AutoScroll = false;
+            host.AutoSize = false;
+            host.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            host.WrapContents = true;
+            host.FlowDirection = FlowDirection.LeftToRight;
+            if (host.Parent is ScrollableControl scrollable) scrollable.AutoScroll = true;
+            int columns = Math.Max(1, (host.ClientSize.Width - host.Padding.Horizontal) / 312);
+            int rows = Math.Max(1, (int)Math.Ceiling(host.Controls.Count / (double)columns));
+            host.Height = rows * 306 + host.Padding.Vertical;
+        }
+    }
+
     private void BuildProductCards(FlowLayoutPanel host, IEnumerable<EquipmentItem> parts)
     {
         List<EquipmentItem> items = parts.ToList();
+        host.WrapContents = true;
+        host.FlowDirection = FlowDirection.LeftToRight;
         host.SuspendLayout();
         host.Controls.Clear();
         if (items.Count == 0)
@@ -283,6 +297,7 @@ public partial class Form1 : Form
             foreach (EquipmentItem part in items) host.Controls.Add(CreateProductCard(part));
         }
         host.ResumeLayout(true);
+        SizeProductCardHosts();
         UpdateCardSelection();
     }
 
@@ -290,7 +305,7 @@ public partial class Form1 : Form
     {
         NeumorphicPanel card = new()
         {
-            BackColor = selectedEquipmentTags.Contains(part.AssetTag) ? Color.FromArgb(218, 230, 246) : NeumorphicTheme.Surface,
+            BackColor = part.AssetTag == selectedEquipment?.AssetTag ? Color.FromArgb(218, 230, 246) : NeumorphicTheme.Surface,
             Margin = new Padding(10),
             Size = new Size(292, 286),
             Tag = part.AssetTag
@@ -310,10 +325,10 @@ public partial class Form1 : Form
         Label description = CardLabel(part.Description, new Point(14, 124), new Size(262, 55), 8.5F, false, NeumorphicTheme.Muted);
         int reservedOrIssued = CheckFixStore.Checkouts.Where(c => c.AssetTag == part.AssetTag && c.Status == "Checked Out").Sum(c => c.Quantity)
             + CheckFixStore.Reservations.Where(r => r.AssetTag == part.AssetTag && (r.Status == "Requested" || r.Status == "Approved") && r.PickupDate <= DateTime.Today && r.ReturnDate >= DateTime.Today).Sum(r => r.Quantity);
-        int availableUnits = part.Status == "Available" ? Math.Max(0, part.Quantity - reservedOrIssued) : 0;
-        Label details = CardLabel("Location   " + part.Location + "\r\nAvailable   " + availableUnits + " of " + part.Quantity + " units",
+        int availableUnits = part.Status is "Available" or "In Stock" ? Math.Max(0, part.Quantity - reservedOrIssued) : 0;
+        Label details = CardLabel("Retail   " + part.RetailPrice.ToString("C2") + "\r\nStock   " + availableUnits + " units  ·  " + part.Condition,
             new Point(14, 185), new Size(262, 45), 8.5F, true, NeumorphicTheme.Ink);
-        Label hint = CardLabel(selectedEquipmentTags.Contains(part.AssetTag) ? "Selected — click again to deselect" : "Click to add to selection",
+        Label hint = CardLabel(part.AssetTag == selectedEquipment?.AssetTag ? "Selected product" : "Click to select this component",
             new Point(14, 239), new Size(262, 24), 8F, false, NeumorphicTheme.Muted);
         hint.Tag = "selection-hint";
         card.Controls.AddRange(new Control[] { photo, name, sku, status, description, details, hint });
@@ -347,12 +362,7 @@ public partial class Form1 : Form
 
     private void AttachCardSelection(Control control, EquipmentItem part)
     {
-        control.Click += (s, e) =>
-        {
-            if (!selectedEquipmentTags.Add(part.AssetTag)) selectedEquipmentTags.Remove(part.AssetTag);
-            selectedEquipment = selectedEquipmentTags.Count == 1 ? CheckFixStore.FindPart(selectedEquipmentTags.First()) : null;
-            UpdateCardSelection();
-        };
+        control.Click += (s, e) => { selectedEquipment = CheckFixStore.FindPart(part.AssetTag) ?? part; UpdateCardSelection(); };
         foreach (Control child in control.Controls) AttachCardSelection(child, part);
     }
 
@@ -362,13 +372,11 @@ public partial class Form1 : Form
             foreach (Control control in host.Controls)
                 if (control is NeumorphicPanel card)
                 {
-                    bool selected = selectedEquipmentTags.Contains(Convert.ToString(card.Tag) ?? string.Empty);
-                    card.BackColor = selected
+                    card.BackColor = string.Equals(Convert.ToString(card.Tag), selectedEquipment?.AssetTag, StringComparison.OrdinalIgnoreCase)
                         ? Color.FromArgb(218, 230, 246) : NeumorphicTheme.Surface;
+                    bool selected = string.Equals(Convert.ToString(card.Tag), selectedEquipment?.AssetTag, StringComparison.OrdinalIgnoreCase);
                     Control? hint = card.Controls.Cast<Control>().FirstOrDefault(child => Equals(child.Tag, "selection-hint"));
-                    if (hint != null) hint.Text = selected
-                        ? "Selected — click again to deselect"
-                        : selectedEquipmentTags.Count > 0 ? "Click to add to selection" : "Click to select this component";
+                    if (hint != null) hint.Text = selected ? "Selected for checkout or repair" : "Click to select this component";
                 }
     }
 

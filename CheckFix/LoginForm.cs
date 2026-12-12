@@ -9,9 +9,9 @@ public partial class LoginForm : Form
     {
         InitializeComponent();
         NeumorphicTheme.Apply(this);
-        roleComboBox.SelectedIndex = 0;
-        if (DesignTime.IsActive) return;
         CheckFixStore.EnsureSeeded();
+        roleComboBox.SelectedIndex = 0;
+        if (LicenseManager.UsageMode == LicenseUsageMode.Designtime) return;
         AcceptButton = signInButton;
         CancelButton = exitButton;
     }

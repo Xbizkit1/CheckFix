@@ -14,10 +14,9 @@ namespace CheckFix
         {
             currentUser = user;
             InitializeComponent();
-            if (DesignTime.IsActive) return;
             CheckFixStore.EnsureSeeded();
             ConfigureFeature("PC parts catalog and inventory", "Manage full PC component records, categories, storage locations, condition, status, photos, and stock history.", "Add PC part", "Retire selected", "Adjust stock / write-off");
-            AddTextColumns("Part SKU", "Component", "Description", "Category", "Brand", "Model", "Serial no.", "Purchase date", "Cost", "Warranty expiry", "Shelf location", "Condition", "Status", "Qty", "Photo path", "Adjustment reason");
+            AddTextColumns("Part SKU", "Component", "Description", "Category", "Brand", "Model", "Serial no.", "Purchase date", "Cost", "Warranty expiry", "Shelf location", "Condition", "Status", "Qty", "Photo path", "Adjustment reason", "Key specifications", "Retail price");
             ConfigureImageColumn();
             foreach (EquipmentItem item in CheckFixStore.Parts) AddPartRow(item);
             PrimaryButton.Click += AddPart;
@@ -30,7 +29,7 @@ namespace CheckFix
             stockMenu.Items.Add("Restore selected lost part", null, RestoreLost);
             stockMenu.Items.Add("View inventory history", null, ViewHistory);
             RecordsGrid.ContextMenuStrip = stockMenu;
-            if (user != null && user.Role != "Admin / Equipment Manager")
+            if (user != null && user.Role != "Admin / Shop Manager")
             {
                 PrimaryButton.Visible = false; SecondaryButton.Visible = false; TertiaryButton.Visible = false;
                 RecordsGrid.CellDoubleClick -= EditPart;
@@ -46,12 +45,10 @@ namespace CheckFix
                 MessageBox.Show(this, "That part SKU is already in use.", "Duplicate SKU", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            using IssueNoteForm acquisition = new IssueNoteForm("Enter the acquisition source or reason:", "Acquisition record");
-            if (acquisition.ShowDialog(this) != DialogResult.OK || string.IsNullOrWhiteSpace(acquisition.Note)) return;
             EquipmentItem part = dialog.ToEquipmentItem();
-            part.LastAdjustmentReason = "Acquisition: " + acquisition.Note.Trim();
+            part.LastAdjustmentReason = string.IsNullOrWhiteSpace(dialog.AcquisitionNote) ? "Acquisition record not provided" : "Acquisition: " + dialog.AcquisitionNote;
             CheckFixManager.CurrentOrInMemory.AddEquipment(part);
-            CheckFixStore.RecordInventoryEvent(part.AssetTag, "Acquisition", part.Quantity, "", part.Location, acquisition.Note.Trim(), currentUser?.DisplayName);
+            CheckFixStore.RecordInventoryEvent(part.AssetTag, "Acquisition", part.Quantity, "", part.Location, part.LastAdjustmentReason, currentUser?.DisplayName);
             AddPartRow(part);
             SetNotice("PC part added to shared inventory.");
         }
@@ -68,7 +65,8 @@ namespace CheckFix
             if (part == null) return;
             EquipmentItem edited = dialog.ToEquipmentItem();
             int committed = CheckFixStore.Checkouts.Where(c => c.AssetTag == part.AssetTag && c.Status == "Checked Out").Sum(c => c.Quantity)
-                + CheckFixStore.Reservations.Where(r => r.AssetTag == part.AssetTag && (r.Status == "Requested" || r.Status == "Approved")).Sum(r => r.Quantity);
+                + CheckFixStore.Reservations.Where(r => r.AssetTag == part.AssetTag && (r.Status == "Requested" || r.Status == "Approved")).Sum(r => r.Quantity)
+                + ShopStore.RepairReservedQuantity(part.AssetTag);
             if (edited.Quantity < committed)
             {
                 MessageBox.Show(this, "Quantity cannot be lower than units already checked out or reserved. Use a reasoned stock adjustment after those commitments are cleared.", "Committed stock", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -78,8 +76,8 @@ namespace CheckFix
             part.Name = edited.Name; part.Description = edited.Description; part.Category = edited.Category; part.Brand = edited.Brand;
             part.Model = edited.Model; part.SerialNumber = edited.SerialNumber; part.PurchaseDate = edited.PurchaseDate; part.Cost = edited.Cost;
             part.WarrantyExpiry = edited.WarrantyExpiry; part.Location = edited.Location; part.Condition = edited.Condition;
-            if (part.Status != "Checked Out" && part.Status != "Under Maintenance") part.Status = edited.Status;
-            part.Quantity = edited.Quantity; part.PhotoPath = edited.PhotoPath;
+            part.RetailPrice = edited.RetailPrice; part.ReorderThreshold = edited.ReorderThreshold;
+            part.Quantity = edited.Quantity; part.PhotoPath = edited.PhotoPath; part.KeySpecs = edited.KeySpecs;
             CheckFixStore.AddCategory(part.Category); CheckFixStore.AddLocation(part.Location);
             if (!previousLocation.Equals(part.Location, StringComparison.OrdinalIgnoreCase))
                 CheckFixStore.RecordInventoryEvent(part.AssetTag, "Transfer", 0, previousLocation, part.Location, "Storage location updated", currentUser?.DisplayName);
@@ -93,7 +91,7 @@ namespace CheckFix
             if (row == null) return;
             EquipmentItem part = CheckFixStore.FindPart(Convert.ToString(row.Cells[0].Value));
             if (part == null) return;
-            if (part.Status == "Checked Out" || part.Status == "Under Maintenance")
+            if (part.Status is "Checked Out" or "Under Maintenance" or "Allocated to Repair" || ShopStore.RepairReservedQuantity(part.AssetTag) > 0)
             {
                 MessageBox.Show(this, "Return or resolve this part before retiring it.", "Part unavailable", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
@@ -112,19 +110,20 @@ namespace CheckFix
         {
             DataGridViewRow row = SelectedRecord();
             if (row == null) return;
-            using IssueNoteForm prompt = new IssueNoteForm("Enter quantity change and reason separated by | (example: -1 | written off as faulty):", "Stock adjustment");
-            if (prompt.ShowDialog(this) != DialogResult.OK) return;
-            string[] values = prompt.Note.Split('|', 2);
-            if (values.Length != 2 || !int.TryParse(values[0].Trim(), out int delta) || delta == 0 || string.IsNullOrWhiteSpace(values[1]))
-            { MessageBox.Show(this, "Enter a non-zero whole number and a reason, separated by |.", "Invalid adjustment", MessageBoxButtons.OK, MessageBoxIcon.Warning); return; }
+            if (!EntryDialogForm.TryShow(this, "Adjust part stock", out var values,
+                new EntryField("delta", "Stock quantity change — Enter a positive number to add units or a negative number to write units off.", "number", Minimum: -100000, Maximum: 100000, Initial: "1"),
+                new EntryField("reason", "Adjustment reason — Explain the stock count change for the inventory audit history.", "multiline"))) return;
+            if (!int.TryParse(values["delta"], out int delta) || delta == 0 || string.IsNullOrWhiteSpace(values["reason"]))
+            { MessageBox.Show(this, "Enter a non-zero whole number and a reason.", "Invalid adjustment", MessageBoxButtons.OK, MessageBoxIcon.Warning); return; }
             EquipmentItem part = CheckFixStore.FindPart(Convert.ToString(row.Cells[0].Value));
             int committed = part == null ? 0 :
                 CheckFixStore.Checkouts.Where(c => c.AssetTag == part.AssetTag && c.Status == "Checked Out").Sum(c => c.Quantity) +
                 CheckFixStore.Reservations.Where(r => r.AssetTag == part.AssetTag && (r.Status == "Requested" || r.Status == "Approved")).Sum(r => r.Quantity);
+            committed += part == null ? 0 : ShopStore.RepairReservedQuantity(part.AssetTag);
             if (part == null || part.Quantity + delta < committed)
             { MessageBox.Show(this, "Stock quantity cannot fall below zero or below units already checked out/reserved.", "Invalid quantity", MessageBoxButtons.OK, MessageBoxIcon.Warning); return; }
-            part.Quantity += delta; part.LastAdjustmentReason = values[1].Trim();
-            CheckFixStore.RecordInventoryEvent(part.AssetTag, delta < 0 ? "Write-off / adjustment" : "Stock adjustment", delta, part.Location, part.Location, values[1].Trim(), currentUser?.DisplayName);
+            part.Quantity += delta; part.LastAdjustmentReason = values["reason"].Trim();
+            CheckFixStore.RecordInventoryEvent(part.AssetTag, delta < 0 ? "Write-off / adjustment" : "Stock adjustment", delta, part.Location, part.Location, values["reason"].Trim(), currentUser?.DisplayName);
             row.Cells[13].Value = part.Quantity; row.Cells[15].Value = part.LastAdjustmentReason;
             SetNotice("Quantity updated by " + delta + " and reason saved. Use a negative change for a write-off.");
         }
@@ -172,7 +171,7 @@ namespace CheckFix
         {
             int index = RecordsGrid.Rows.Add(part.AssetTag, part.Name, part.Description, part.Category, part.Brand, part.Model, part.SerialNumber,
                 part.PurchaseDate.ToShortDateString(), part.Cost.ToString("C2"), part.WarrantyExpiry, part.Location,
-                part.Condition, part.Status, part.Quantity.ToString(), LoadProductImage(part.PhotoPath), part.LastAdjustmentReason);
+                part.Condition, part.Status, part.Quantity.ToString(), LoadProductImage(part.PhotoPath), part.LastAdjustmentReason, part.KeySpecs, part.RetailPrice.ToString("C2"));
             RecordsGrid.Rows[index].Height = 62;
         }
 
@@ -184,6 +183,8 @@ namespace CheckFix
             row.Cells[9].Value = part.WarrantyExpiry; row.Cells[10].Value = part.Location; row.Cells[11].Value = part.Condition;
             row.Cells[12].Value = part.Status; row.Cells[13].Value = part.Quantity; row.Cells[14].Value = LoadProductImage(part.PhotoPath);
             row.Cells[15].Value = part.LastAdjustmentReason;
+            row.Cells[16].Value = part.KeySpecs;
+            row.Cells[17].Value = part.RetailPrice.ToString("C2");
         }
 
         private void ConfigureImageColumn()

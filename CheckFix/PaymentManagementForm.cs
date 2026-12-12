@@ -1,5 +1,6 @@
 #nullable disable
 using System.Windows.Forms;
+using System.ComponentModel;
 using System.Drawing;
 
 namespace CheckFix;
@@ -9,21 +10,21 @@ public partial class PaymentManagementForm : FeatureFormBase
     private readonly UserAccount signedInUser;
 
     public PaymentManagementForm() : this(null) { }
+
     public PaymentManagementForm(UserAccount user)
     {
         signedInUser = user;
         InitializeComponent();
-        if (DesignTime.IsActive) return;
-        CheckFixStore.EnsureSeeded();
+        bool isDesignMode = LicenseManager.UsageMode == LicenseUsageMode.Designtime;
+        if (!isDesignMode) CheckFixStore.EnsureSeeded();
         ConfigureFeature("Payments and receipts", "Track full or partial late-fee payments, review balances, and reprint receipts for any checkout.", "Record late fee payment", "Print payment receipt", "Print checkout slip");
         AddTextColumns("Payment ID", "Receipt", "Checkout", "Borrower", "Part", "Date", "Amount", "Method", "Received by", "Note");
         PrimaryButton.Click += RecordPayment;
         SecondaryButton.Click += PrintPaymentReceipt;
         TertiaryButton.Click += PrintCheckoutSlip;
-        RefreshPayments();
+        if (isDesignMode) SetNotice("Designer preview · recorded payments load when the application opens.");
+        else RefreshPayments();
     }
-
-    private void InitializeComponent() { }
 
     private void RefreshPayments()
     {
@@ -37,7 +38,7 @@ public partial class PaymentManagementForm : FeatureFormBase
 
     private void RecordPayment(object sender, EventArgs e)
     {
-        using PaymentEntryForm dialog = new(signedInUser.DisplayName);
+        using PaymentEntryForm dialog = new(signedInUser?.DisplayName ?? "Staff");
         if (dialog.ShowDialog(this) != DialogResult.OK) return;
         LoanRecord loan = CheckFixStore.Checkouts.FirstOrDefault(c => c.CheckoutId == dialog.CheckoutId);
         if (loan == null || dialog.Amount <= 0 || dialog.Amount > loan.OutstandingPenalty)
@@ -62,29 +63,14 @@ public partial class PaymentManagementForm : FeatureFormBase
 
     private void PrintCheckoutSlip(object sender, EventArgs e)
     {
-        using Form picker = new()
+        LoanRecord[] loans = CheckFixStore.Checkouts.OrderByDescending(c => c.CheckoutDate).ToArray();
+        if (loans.Length == 0) { MessageBox.Show(this, "There are no checkout slips to preview.", "No checkout history", MessageBoxButtons.OK, MessageBoxIcon.Information); return; }
+        string[] options = loans.Select(c => $"{c.CheckoutId}  ·  {c.Borrower}  ·  {c.Equipment}  ·  issued {c.CheckoutDate:d}").ToArray();
+        if (EntryDialogForm.TryShow(this, "Choose checkout slip", out var values, new EntryField("checkout", "Checkout record — Select the borrower and part whose issue receipt you need to preview.", "choice", options)))
         {
-            Text = "Choose a checkout slip",
-            StartPosition = FormStartPosition.CenterParent,
-            FormBorderStyle = FormBorderStyle.FixedDialog,
-            MinimizeBox = false,
-            MaximizeBox = false,
-            ClientSize = new Size(540, 150),
-            BackColor = NeumorphicTheme.Canvas,
-            Font = new Font("Segoe UI", 9F)
-        };
-        ComboBox checkoutPicker = new() { DropDownStyle = ComboBoxStyle.DropDownList, Location = new Point(24, 54), Size = new Size(492, 30) };
-        checkoutPicker.Items.AddRange(CheckFixStore.Checkouts.OrderByDescending(c => c.CheckoutDate)
-            .Select(c => new CheckoutOption(c)).Cast<object>().ToArray());
-        if (checkoutPicker.Items.Count > 0) checkoutPicker.SelectedIndex = 0;
-        picker.Controls.Add(new Label { Text = "Select any recorded checkout to preview its slip.", AutoSize = true, Location = new Point(24, 22) });
-        picker.Controls.Add(checkoutPicker);
-        Button printButton = new() { Text = "Preview slip", DialogResult = DialogResult.OK, Location = new Point(336, 100), Size = new Size(100, 32), Enabled = checkoutPicker.Items.Count > 0 };
-        Button cancelButton = new() { Text = "Cancel", DialogResult = DialogResult.Cancel, Location = new Point(444, 100), Size = new Size(72, 32) };
-        picker.Controls.Add(printButton); picker.Controls.Add(cancelButton);
-        picker.AcceptButton = printButton; picker.CancelButton = cancelButton;
-        if (picker.ShowDialog(this) == DialogResult.OK && checkoutPicker.SelectedItem is CheckoutOption option)
-            ReceiptPrinter.ShowCheckoutReceipt(this, option.Loan);
+            LoanRecord loan = CheckFixStore.Checkouts.FirstOrDefault(c => c.CheckoutId == values["checkout"].Split(' ')[0]);
+            if (loan != null) ReceiptPrinter.ShowCheckoutReceipt(this, loan);
+        }
     }
 
     private PaymentRecord SelectedPayment()
@@ -93,9 +79,4 @@ public partial class PaymentManagementForm : FeatureFormBase
         return row == null ? null : CheckFixStore.Payments.FirstOrDefault(p => p.PaymentId == Convert.ToString(row.Cells[0].Value));
     }
 
-    private sealed class CheckoutOption(LoanRecord loan)
-    {
-        public LoanRecord Loan { get; } = loan;
-        public override string ToString() => $"{Loan.CheckoutId}  ·  {Loan.Borrower}  ·  {Loan.Equipment}  ·  issued {Loan.CheckoutDate:d}";
-    }
 }

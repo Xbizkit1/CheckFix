@@ -10,9 +10,7 @@ namespace CheckFix
         private readonly DateTimePicker throughDate = new() { Format = DateTimePickerFormat.Short, Location = new System.Drawing.Point(545, 126), Width = 125, Value = DateTime.Today };
         public ReportsDashboardForm()
         {
-            InitializeComponent();
-            if (DesignTime.IsActive) return;
-            CheckFixStore.EnsureSeeded();
+            InitializeComponent(); CheckFixStore.EnsureSeeded();
             ConfigureFeature("PC parts reports and dashboard", "Live inventory, reservations, active and overdue issues, utilization, and repair history.", "Refresh summaries", "Export CSV", "Report guide");
             AddTextColumns("Report", "Period", "Count / value", "Summary");
             Controls.Add(new Label { Text = "From", AutoSize = true, Location = new System.Drawing.Point(340, 131) });

@@ -1,11 +1,14 @@
-#nullable disable
-using System.Windows.Forms;
-namespace CheckFix
+namespace CheckFix;
+
+/// <summary>Compatibility wrapper that presents notes in the shared entry form.</summary>
+public class IssueNoteForm : EntryDialogForm
 {
-    public partial class IssueNoteForm : Form
+    public string Note => Value("note");
+
+    public IssueNoteForm() : this("Enter a note:", "Add note | CheckFix") { }
+
+    public IssueNoteForm(string prompt, string title)
     {
-        public string Note { get { return noteTextBox.Text.Trim(); } }
-        public IssueNoteForm() : this("Enter a note.", "Add note | CheckFix") { }
-        public IssueNoteForm(string prompt, string title) { InitializeComponent(); Text = title; promptLabel.Text = prompt; NeumorphicTheme.Apply(this); }
+        Configure(title, new EntryField("note", prompt, "multiline"));
     }
 }

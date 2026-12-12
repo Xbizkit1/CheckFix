@@ -46,6 +46,12 @@ namespace CheckFix
                     grid.DefaultCellStyle.ForeColor = Ink;
                     grid.DefaultCellStyle.SelectionBackColor = Color.FromArgb(214, 226, 243);
                     grid.DefaultCellStyle.SelectionForeColor = Ink;
+                    grid.DefaultCellStyle.Padding = new Padding(6, 3, 6, 3);
+                    grid.DefaultCellStyle.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point);
+                    grid.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(248, 250, 253);
+                    grid.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold, GraphicsUnit.Point);
+                    grid.ColumnHeadersHeight = Math.Max(grid.ColumnHeadersHeight, 38);
+                    grid.RowTemplate.Height = Math.Max(grid.RowTemplate.Height, 32);
                     grid.RowHeadersVisible = false;
                 }
                 else if (control is TextBox textBox)
@@ -53,6 +59,7 @@ namespace CheckFix
                     textBox.BackColor = Surface;
                     textBox.BorderStyle = BorderStyle.FixedSingle;
                     textBox.ForeColor = Ink;
+                    textBox.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular, GraphicsUnit.Point);
                 }
                 else if (control is ComboBox combo)
                 {
@@ -74,12 +81,60 @@ namespace CheckFix
                         button.Paint += PaintButtonSurface;
                     }
                 }
-                else if (control is Panel || control is TabPage)
+                else if (control is NumericUpDown numeric)
+                {
+                    numeric.BackColor = Surface; numeric.ForeColor = Ink; numeric.BorderStyle = BorderStyle.FixedSingle;
+                }
+                else if (control is DateTimePicker datePicker)
+                {
+                    datePicker.CalendarMonthBackground = Surface; datePicker.CalendarForeColor = Ink; datePicker.CalendarTitleBackColor = Color.FromArgb(224,232,243);
+                }
+                else if (control is CheckBox checkBox)
+                {
+                    checkBox.ForeColor = Ink; checkBox.BackColor = Color.Transparent; checkBox.FlatStyle = FlatStyle.Flat;
+                }
+                else if (control is GroupBox groupBox)
+                {
+                    groupBox.ForeColor = Ink; groupBox.BackColor = Canvas; groupBox.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point);
+                }
+                else if (control is RichTextBox richText)
+                {
+                    richText.BackColor = Surface; richText.ForeColor = Ink; richText.BorderStyle = BorderStyle.FixedSingle;
+                }
+                else if (control is TabControl tabControl)
+                {
+                    tabControl.DrawMode = TabDrawMode.OwnerDrawFixed; tabControl.ItemSize = new Size(150, 36); tabControl.SizeMode = TabSizeMode.Fixed;
+                    tabControl.DrawItem -= DrawTab; tabControl.DrawItem += DrawTab;
+                }
+                else if (control is NeumorphicPanel neumorphicPanel)
+                {
+                    if (neumorphicPanel.BackColor == Color.Empty) neumorphicPanel.BackColor = Surface;
+                }
+                else if (control is TabPage)
                 {
                     control.BackColor = Canvas;
                 }
                 ApplyChildren(control);
             }
+        }
+
+        private static void DrawTab(object sender, DrawItemEventArgs e)
+        {
+            if (sender is not TabControl tabs || e.Index < 0) return;
+            bool selected = e.Index == tabs.SelectedIndex;
+            Rectangle r = e.Bounds;
+            Color fill = selected ? Surface : Canvas;
+            using var brush = new SolidBrush(fill);
+            using var shadow = new Pen(selected ? Shadow : Color.FromArgb(227,232,239), 2F);
+            using var light = new Pen(Color.White, 2F);
+            e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
+            Rectangle face = Rectangle.Inflate(r, -4, -4);
+            using var path = Rounded(face, 8);
+            e.Graphics.FillPath(brush, path);
+            e.Graphics.DrawPath(light, path);
+            Rectangle bottom = new(face.X + 2, face.Bottom - 1, Math.Max(1, face.Width - 3), 1);
+            e.Graphics.DrawLine(shadow, bottom.Left, bottom.Top, bottom.Right, bottom.Bottom);
+            TextRenderer.DrawText(e.Graphics, tabs.TabPages[e.Index].Text, new Font("Segoe UI", 9F, selected ? FontStyle.Bold : FontStyle.Regular), face, selected ? Ink : Muted, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
         }
 
         private static void PaintButtonSurface(object sender, PaintEventArgs e)

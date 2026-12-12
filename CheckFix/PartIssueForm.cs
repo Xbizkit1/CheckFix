@@ -1,44 +1,39 @@
-#nullable disable
-using System.Windows.Forms;
-namespace CheckFix
-{
-    public partial class PartIssueForm : Form
-    {
-        public string BorrowerId => (borrowerComboBox.SelectedItem as Borrower)?.BorrowerId ?? "";
-        public string BorrowerName => (borrowerComboBox.SelectedItem as Borrower)?.FullName ?? "";
-        public System.DateTime DueDate => dueDatePicker.Value.Date;
-        public string CheckoutCondition => conditionComboBox.Text;
+namespace CheckFix;
 
-        public PartIssueForm() : this("", null) { }
-        public PartIssueForm(string borrowerId, DateTime? dueDate = null)
+/// <summary>Checkout details rendered in the shared entry form.</summary>
+public class PartIssueForm : EntryDialogForm
+{
+    public string BorrowerId => Value("borrower").Split(' ')[0];
+    public string BorrowerName => CheckFixStore.FindBorrower(BorrowerId)?.FullName ?? "";
+    public DateTime DueDate => DateTime.TryParse(Value("due"), out DateTime due) ? due.Date : DateTime.Today;
+    public string CheckoutCondition => Value("condition");
+
+    public PartIssueForm() : this("", null) { }
+
+    public PartIssueForm(string borrowerId, DateTime? dueDate = null)
+    {
+        CheckFixStore.EnsureSeeded();
+        DateTime maxDate = DateTime.Today.AddDays(CheckFixStore.MaximumCheckoutDays);
+        DateTime initialDate = dueDate?.Date ?? DateTime.Today.AddDays(Math.Min(7, CheckFixStore.MaximumCheckoutDays));
+        if (initialDate < DateTime.Today) initialDate = DateTime.Today;
+        if (initialDate > maxDate) initialDate = maxDate;
+        string[] borrowers = CheckFixStore.Borrowers.Where(b => b.CanBorrow).Select(b => $"{b.BorrowerId} — {b.FullName}").ToArray();
+        Configure("Issue PC part", new EntryField[]
         {
-            InitializeComponent(); NeumorphicTheme.Apply(this);
-            if (DesignTime.IsActive) return;
-            CheckFixStore.EnsureSeeded();
-            borrowerComboBox.DataSource = CheckFixStore.Borrowers.Where(b => b.CanBorrow).ToList();
-            borrowerComboBox.DisplayMember = nameof(Borrower.FullName); borrowerComboBox.ValueMember = nameof(Borrower.BorrowerId);
-            if (!string.IsNullOrWhiteSpace(borrowerId))
-            {
-                int index = CheckFixStore.Borrowers.Where(b => b.CanBorrow).ToList().FindIndex(b => b.BorrowerId == borrowerId);
-                if (index >= 0 && index < borrowerComboBox.Items.Count) borrowerComboBox.SelectedIndex = index;
-                borrowerComboBox.Enabled = false;
-            }
-            dueDatePicker.MinDate = DateTime.Today;
-            dueDatePicker.MaxDate = DateTime.Today.AddDays(CheckFixStore.MaximumCheckoutDays);
-            dueDatePicker.Value = dueDate.HasValue ? dueDate.Value.Date : DateTime.Today.AddDays(Math.Min(7, CheckFixStore.MaximumCheckoutDays));
-            if (dueDatePicker.Value < dueDatePicker.MinDate) dueDatePicker.Value = dueDatePicker.MinDate;
-            if (dueDatePicker.Value > dueDatePicker.MaxDate) dueDatePicker.Value = dueDatePicker.MaxDate;
-        }
-        private void saveButton_Click(object sender, System.EventArgs e)
+            new("borrower", "Borrower receiving the part — Only active borrowers who meet policy are listed.", "choice", borrowers, Initial: borrowers.FirstOrDefault(option => option.StartsWith(borrowerId + " ", StringComparison.OrdinalIgnoreCase))),
+            new("due", "Expected return date — Select when the borrower must return the issued part.", "date", Initial: initialDate.ToString("yyyy-MM-dd")),
+            new("condition", "Condition at handoff — Record the part’s visible condition before it leaves inventory.", "choice", new[] { "New", "Good", "Fair", "Damaged / inspection required" }, Initial: "Good")
+        });
+    }
+
+    protected override bool ValidateEntry()
+    {
+        Borrower? borrower = CheckFixStore.FindBorrower(BorrowerId);
+        if (borrower == null || !borrower.CanBorrow || DueDate <= DateTime.Today || DueDate > DateTime.Today.AddDays(CheckFixStore.MaximumCheckoutDays))
         {
-            Borrower borrower = CheckFixStore.FindBorrower(BorrowerId);
-            if (borrower == null || !borrower.CanBorrow)
-            {
-                MessageBox.Show(this, "Select an eligible borrower.", "Borrower not eligible", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                DialogResult = DialogResult.None; return;
-            }
-            DialogResult = DialogResult.OK; Close();
+            MessageBox.Show(this, "Select an eligible borrower and a due date within the current checkout policy.", "Checkout details", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return false;
         }
+        return true;
     }
 }
-

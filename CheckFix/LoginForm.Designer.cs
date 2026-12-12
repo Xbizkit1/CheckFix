@@ -167,7 +167,7 @@ partial class LoginForm
         //
         roleComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
         roleComboBox.Font = new Font("Segoe UI", 10F);
-        roleComboBox.Items.AddRange(new object[] { "Admin / Equipment Manager", "Staff" });
+        roleComboBox.Items.AddRange(new object[] { "Admin / Shop Manager", "Cashier / Sales Staff", "Technician" });
         roleComboBox.Location = new Point(40, 289);
         roleComboBox.Name = "roleComboBox";
         roleComboBox.Size = new Size(390, 31);
@@ -202,7 +202,7 @@ partial class LoginForm
         demoHintLabel.Name = "demoHintLabel";
         demoHintLabel.Size = new Size(390, 42);
         demoHintLabel.TabIndex = 10;
-        demoHintLabel.Text = "Demo: manager / staff\r\nPassword for both: checkfix123";
+        demoHintLabel.Text = "Demo: manager, staff, tech\r\nPassword: checkfix123";
         demoHintLabel.TextAlign = ContentAlignment.MiddleCenter;
         //
         // LoginForm
