@@ -1,0 +1,134 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\user\\source\\repos\\CheckFix\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{9D3E39F2-AEE7-6CA8-D517-6D70A93B87C2}|CheckFix\\CheckFix.csproj|c:\\users\\user\\source\\repos\\checkfix\\checkfix\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9D3E39F2-AEE7-6CA8-D517-6D70A93B87C2}|CheckFix\\CheckFix.csproj|solutionrelative:checkfix\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9D3E39F2-AEE7-6CA8-D517-6D70A93B87C2}|CheckFix\\CheckFix.csproj|C:\\Users\\user\\source\\repos\\CheckFix\\checkfix\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{9D3E39F2-AEE7-6CA8-D517-6D70A93B87C2}|CheckFix\\CheckFix.csproj|solutionrelative:checkfix\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9D3E39F2-AEE7-6CA8-D517-6D70A93B87C2}|CheckFix\\CheckFix.csproj|C:\\Users\\user\\source\\repos\\CheckFix\\checkfix\\usermanagementform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{9D3E39F2-AEE7-6CA8-D517-6D70A93B87C2}|CheckFix\\CheckFix.csproj|solutionrelative:checkfix\\usermanagementform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9D3E39F2-AEE7-6CA8-D517-6D70A93B87C2}|CheckFix\\CheckFix.csproj|C:\\Users\\user\\source\\repos\\CheckFix\\checkfix\\returnconditionform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{9D3E39F2-AEE7-6CA8-D517-6D70A93B87C2}|CheckFix\\CheckFix.csproj|solutionrelative:checkfix\\returnconditionform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9D3E39F2-AEE7-6CA8-D517-6D70A93B87C2}|CheckFix\\CheckFix.csproj|C:\\Users\\user\\source\\repos\\CheckFix\\checkfix\\reservationcheckoutform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{9D3E39F2-AEE7-6CA8-D517-6D70A93B87C2}|CheckFix\\CheckFix.csproj|solutionrelative:checkfix\\reservationcheckoutform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9D3E39F2-AEE7-6CA8-D517-6D70A93B87C2}|CheckFix\\CheckFix.csproj|C:\\Users\\user\\source\\repos\\CheckFix\\checkfix\\reportsdashboardform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{9D3E39F2-AEE7-6CA8-D517-6D70A93B87C2}|CheckFix\\CheckFix.csproj|solutionrelative:checkfix\\reportsdashboardform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9D3E39F2-AEE7-6CA8-D517-6D70A93B87C2}|CheckFix\\CheckFix.csproj|C:\\Users\\user\\source\\repos\\CheckFix\\checkfix\\featureformbase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{9D3E39F2-AEE7-6CA8-D517-6D70A93B87C2}|CheckFix\\CheckFix.csproj|solutionrelative:checkfix\\featureformbase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{b1e99781-ab81-11d0-b683-00aa00a3ee26}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Form1.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\CheckFix\\CheckFix\\Form1.cs",
+              "RelativeDocumentMoniker": "CheckFix\\Form1.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\CheckFix\\CheckFix\\Form1.cs",
+              "RelativeToolTip": "CheckFix\\Form1.cs",
+              "ViewState": "AgIAACABAAAAAAAAAAAmwAcBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-16T15:15:51.537Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Form1.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\CheckFix\\CheckFix\\Form1.cs",
+              "RelativeDocumentMoniker": "CheckFix\\Form1.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\CheckFix\\CheckFix\\Form1.cs [Design]",
+              "RelativeToolTip": "CheckFix\\Form1.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T09:25:52.625Z",
+              "EditorCaption": " [Design]",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "FeatureFormBase.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\CheckFix\\CheckFix\\FeatureFormBase.cs",
+              "RelativeDocumentMoniker": "CheckFix\\FeatureFormBase.cs",
+              "ToolTip": "C:\\Users\\User\\source\\repos\\CheckFix\\CheckFix\\FeatureFormBase.cs [Design]",
+              "RelativeToolTip": "CheckFix\\FeatureFormBase.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-12T07:53:57.744Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ReportsDashboardForm.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\CheckFix\\CheckFix\\ReportsDashboardForm.cs",
+              "RelativeDocumentMoniker": "CheckFix\\ReportsDashboardForm.cs",
+              "ToolTip": "C:\\Users\\User\\source\\repos\\CheckFix\\CheckFix\\ReportsDashboardForm.cs [Design]",
+              "RelativeToolTip": "CheckFix\\ReportsDashboardForm.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T09:31:03.158Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ReservationCheckoutForm.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\CheckFix\\CheckFix\\ReservationCheckoutForm.cs",
+              "RelativeDocumentMoniker": "CheckFix\\ReservationCheckoutForm.cs",
+              "ToolTip": "C:\\Users\\User\\source\\repos\\CheckFix\\CheckFix\\ReservationCheckoutForm.cs [Design]",
+              "RelativeToolTip": "CheckFix\\ReservationCheckoutForm.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T09:31:00.52Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ReturnConditionForm.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\CheckFix\\CheckFix\\ReturnConditionForm.cs",
+              "RelativeDocumentMoniker": "CheckFix\\ReturnConditionForm.cs",
+              "ToolTip": "C:\\Users\\User\\source\\repos\\CheckFix\\CheckFix\\ReturnConditionForm.cs [Design]",
+              "RelativeToolTip": "CheckFix\\ReturnConditionForm.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T09:30:56.358Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "UserManagementForm.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\CheckFix\\CheckFix\\UserManagementForm.cs",
+              "RelativeDocumentMoniker": "CheckFix\\UserManagementForm.cs",
+              "ToolTip": "C:\\Users\\User\\source\\repos\\CheckFix\\CheckFix\\UserManagementForm.cs [Design]",
+              "RelativeToolTip": "CheckFix\\UserManagementForm.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T09:30:47.059Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

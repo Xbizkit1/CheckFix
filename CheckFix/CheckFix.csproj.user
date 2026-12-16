@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Compile Update="EntryDialogForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Form1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="FeatureFormBase.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="LoginForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="PaymentEntryForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="PaymentManagementForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="PosSaleEntryForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="ReservationRequestForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="RetailOperationsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="SupplierPurchaseForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="UserManagementForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="EquipmentInventoryForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="ReservationCheckoutForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="ReturnConditionForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="MaintenanceManagementForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="ReportsDashboardForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="PartEntryForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="PartIssueForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="IssueNoteForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+  </ItemGroup>
+</Project>
