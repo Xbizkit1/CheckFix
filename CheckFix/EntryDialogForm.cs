@@ -14,6 +14,7 @@ public partial class EntryDialogForm : Form
     {
         InitializeComponent();
         NeumorphicTheme.Apply(this);
+<<<<<<< HEAD
         saveButton.Click += (_, _) =>
         {
             if (!ValidateEntry())
@@ -25,10 +26,14 @@ public partial class EntryDialogForm : Form
             DialogResult = DialogResult.OK;
             Close();
         };
+=======
+        saveButton.Click += (_, _) => { if (!ValidateEntry()) DialogResult = DialogResult.None; };
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
     }
 
     protected virtual bool ValidateEntry() => true;
 
+<<<<<<< HEAD
     private void EntryDialogForm_Resize(object? sender, EventArgs e)
     {
         if (fieldsPanel != null && fieldsPanel.Controls.Count > 0)
@@ -38,6 +43,10 @@ public partial class EntryDialogForm : Form
     public static bool TryShow(IWin32Window owner, string title, out Dictionary<string, string> values, params EntryField[] fields)
     {
         ArgumentNullException.ThrowIfNull(fields);
+=======
+    public static bool TryShow(IWin32Window owner, string title, out Dictionary<string, string> values, params EntryField[] fields)
+    {
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
         using EntryDialogForm dialog = new();
         dialog.Configure(title, fields);
         if (dialog.ShowDialog(owner) != DialogResult.OK) { values = new(StringComparer.OrdinalIgnoreCase); return false; }
@@ -47,6 +56,7 @@ public partial class EntryDialogForm : Form
 
     public void Configure(string title, params EntryField[] fields)
     {
+<<<<<<< HEAD
         ArgumentNullException.ThrowIfNull(fields);
         string? duplicateKey = fields.Where(field => !string.IsNullOrWhiteSpace(field.Key))
             .GroupBy(field => field.Key, StringComparer.OrdinalIgnoreCase)
@@ -58,14 +68,24 @@ public partial class EntryDialogForm : Form
         Text = "CheckFix entry form";
         descriptionLabel.Text = HelpText(title);
         foreach (Control oldRow in fieldsPanel.Controls) oldRow.Dispose();
+=======
+        titleLabel.Text = title;
+        Text = "CheckFix entry form";
+        descriptionLabel.Text = HelpText(title);
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
         fieldsPanel.Controls.Clear();
         inputs.Clear();
         foreach (EntryField field in fields)
         {
+<<<<<<< HEAD
             if (string.IsNullOrWhiteSpace(field.Key))
                 throw new ArgumentException("Entry field keys cannot be empty.", nameof(fields));
             if ((field.Kind is "number" or "decimal") && field.Minimum > field.Maximum)
                 throw new ArgumentException($"The minimum value exceeds the maximum for {field.Label}.", nameof(fields));
+=======
+            if (field.Kind is "choice" or "editable-choice" && (field.Options == null || field.Options.Length == 0))
+                throw new InvalidOperationException($"No options are available for {field.Label}.");
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
 
             bool detailed = field.Label.Contains(" — ", StringComparison.Ordinal);
             string[] labelParts = detailed ? field.Label.Split(" — ", 2) : new[] { field.Label };
@@ -78,6 +98,7 @@ public partial class EntryDialogForm : Form
             if (field.Kind is "choice" or "editable-choice")
             {
                 ComboBox combo = new() { DropDownStyle = field.Kind == "choice" ? ComboBoxStyle.DropDownList : ComboBoxStyle.DropDown, Location = new Point(4, inputY), Size = new Size(550, 28) };
+<<<<<<< HEAD
                 string[] options = field.Options ?? Array.Empty<string>();
                 if (options.Length == 0 && field.Kind == "choice")
                 {
@@ -102,12 +123,24 @@ public partial class EntryDialogForm : Form
                 check.CheckedChanged += (_, _) => ValuesChanged?.Invoke();
                 input = check;
             }
+=======
+                combo.Items.AddRange(field.Options!.Cast<object>().ToArray());
+                int index = field.Initial == null ? -1 : Array.IndexOf(field.Options!, field.Initial);
+                combo.SelectedIndex = index >= 0 ? index : 0;
+                input = combo;
+                combo.SelectedIndexChanged += (_, _) => ValuesChanged?.Invoke();
+            }
+            else if (field.Kind == "check") input = new CheckBox { Text = "Yes — confirmed after completing the required inspection", Location = new Point(4, inputY), Size = new Size(550, 26), Enabled = !field.ReadOnly };
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
             else if (field.Kind == "date")
             {
                 DateTimePicker date = new() { Format = DateTimePickerFormat.Short, Location = new Point(4, inputY), Size = new Size(550, 28), Enabled = !field.ReadOnly };
                 if (DateTime.TryParse(field.Initial, out DateTime initialDate)) date.Value = initialDate < date.MinDate ? date.MinDate : initialDate > date.MaxDate ? date.MaxDate : initialDate;
                 input = date;
+<<<<<<< HEAD
                 date.ValueChanged += (_, _) => ValuesChanged?.Invoke();
+=======
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
             }
             else if (field.Kind == "file")
             {
@@ -118,7 +151,11 @@ public partial class EntryDialogForm : Form
                     using OpenFileDialog picker = new() { Filter = "Images|*.png;*.jpg;*.jpeg;*.bmp|All files|*.*", Title = "Choose an optional image" };
                     if (picker.ShowDialog(this) == DialogResult.OK) path.Text = picker.FileName;
                 };
+<<<<<<< HEAD
                 accessory = browse; input = path;
+=======
+                accessory = browse; input = path; row.Height = 64;
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
             }
             else if (field.Kind is "number" or "decimal")
             {
@@ -134,7 +171,10 @@ public partial class EntryDialogForm : Form
 
             row.Controls.Add(input);
             if (accessory != null) row.Controls.Add(accessory);
+<<<<<<< HEAD
             row.Height = Math.Max(row.Height, inputY + input.Height + 6);
+=======
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
             fieldsPanel.Controls.Add(row);
             inputs[field.Key] = input;
         }
@@ -158,6 +198,7 @@ public partial class EntryDialogForm : Form
         foreach (Control row in fieldsPanel.Controls)
         {
             row.Width = Math.Max(570, fieldsPanel.ClientSize.Width - 28);
+<<<<<<< HEAD
             Control? browseButton = row.Controls.Cast<Control>().FirstOrDefault(child => child is Button);
             foreach (Control child in row.Controls)
             {
@@ -168,6 +209,13 @@ public partial class EntryDialogForm : Form
                     child.Width = row.Width - 16;
             }
             if (browseButton != null) browseButton.Location = new Point(row.Width - browseButton.Width - 12, browseButton.Location.Y);
+=======
+            foreach (Control child in row.Controls)
+            {
+                if (child is Label) child.Width = row.Width - 16;
+                if (child is TextBox or ComboBox or NumericUpDown or DateTimePicker) child.Width = row.Width - 16;
+            }
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
         }
         saveButton.Location = new Point(ClientSize.Width - 260, ClientSize.Height - 52);
         cancelButton.Location = new Point(ClientSize.Width - 136, ClientSize.Height - 52);
@@ -205,12 +253,18 @@ public partial class EntryDialogForm : Form
         return control switch
         {
             TextBox text => text.Text.Trim(),
+<<<<<<< HEAD
             ComboBox combo => !combo.Enabled && combo.Items.Count == 1 && Equals(combo.Items[0], "No options available")
                 ? ""
                 : combo.SelectedItem == null ? combo.Text.Trim() : Convert.ToString(combo.SelectedItem) ?? "",
             NumericUpDown numeric => numeric.Value.ToString(System.Globalization.CultureInfo.InvariantCulture),
             DateTimePicker date => date.Value.Date.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture),
             CheckBox check => check.Checked.ToString(System.Globalization.CultureInfo.InvariantCulture),
+=======
+            ComboBox combo => combo.SelectedItem == null ? combo.Text.Trim() : Convert.ToString(combo.SelectedItem) ?? "",
+            NumericUpDown numeric => numeric.Value.ToString(System.Globalization.CultureInfo.InvariantCulture),
+            DateTimePicker date => date.Value.Date.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture),
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
             _ => ""
         };
     }
@@ -236,6 +290,7 @@ public partial class EntryDialogForm : Form
     {
         if (!inputs.TryGetValue(key, out Control? control) || control is not ComboBox combo) return;
         string previous = selected ?? combo.Text;
+<<<<<<< HEAD
         string[] optionList = options.ToArray();
         combo.BeginUpdate(); combo.Items.Clear(); combo.Enabled = true;
         if (optionList.Length == 0 && combo.DropDownStyle == ComboBoxStyle.DropDownList)
@@ -247,6 +302,9 @@ public partial class EntryDialogForm : Form
             return;
         }
         combo.Items.AddRange(optionList.Cast<object>().ToArray());
+=======
+        combo.BeginUpdate(); combo.Items.Clear(); combo.Items.AddRange(options.Cast<object>().ToArray());
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
         int index = -1;
         for (int i = 0; i < combo.Items.Count; i++) if (string.Equals(Convert.ToString(combo.Items[i]), previous, StringComparison.OrdinalIgnoreCase)) { index = i; break; }
         if (combo.Items.Count > 0) combo.SelectedIndex = index >= 0 ? index : 0;

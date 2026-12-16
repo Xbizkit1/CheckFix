@@ -22,6 +22,7 @@ partial class RetailOperationsForm
         pageDescription.AutoSize = true; pageDescription.Font = new Font("Segoe UI", 9F); pageDescription.ForeColor = NeumorphicTheme.Muted; pageDescription.Location = new Point(30, 75); pageDescription.Text = "Sales, trade-ins, customer devices, repair tickets, inventory and reporting.";
         topPanel.Controls.AddRange(new Control[] { brandLabel, pageTitle, pageDescription });
         tabs.Dock = DockStyle.Fill; tabs.Padding = new Point(14, 6); tabs.Name = "operationsTabs";
+<<<<<<< HEAD
         string[][] previews =
         {
             new[] { "POS sales", "Sale history", "Buybacks", "Repair tickets", "Customers and devices", "Suppliers and stock", "Dashboard and reports" },
@@ -58,6 +59,17 @@ partial class RetailOperationsForm
             grid.Rows.Add(previews[index + 1].Select(column => column).ToArray());
             page.Controls.AddRange(new Control[] { heading, hint, action, grid });
             tabs.TabPages.Add(page);
+=======
+        // Preview tabs and cards are designer-visible. Runtime replaces these preview pages with role-specific live modules.
+        foreach (string name in new[] { "POS sales", "Buybacks", "Repair tickets", "Customers and devices", "Suppliers and stock", "Dashboard and reports" })
+        {
+            TabPage page = new(name) { BackColor = NeumorphicTheme.Canvas, Padding = new Padding(14) };
+            NeumorphicPanel card = new() { Location = new Point(18, 18), Size = new Size(720, 150), Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right };
+            Label heading = new() { Text = name, Font = new Font("Segoe UI", 15F, FontStyle.Bold), ForeColor = NeumorphicTheme.Ink, Location = new Point(20, 18), AutoSize = true };
+            Label hint = new() { Text = "Role-based CheckFix workspace", ForeColor = NeumorphicTheme.Muted, Location = new Point(22, 52), AutoSize = true };
+            NeumorphicButton sample = new() { Text = "Create / process record", Location = new Point(22, 88), Size = new Size(200, 38) };
+            card.Controls.AddRange(new Control[] { heading, hint, sample }); page.Controls.Add(card); tabs.TabPages.Add(page);
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
         }
         Controls.Add(tabs); Controls.Add(topPanel); topPanel.ResumeLayout(false); topPanel.PerformLayout(); ResumeLayout(false);
     }

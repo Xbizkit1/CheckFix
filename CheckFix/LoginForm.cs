@@ -10,6 +10,10 @@ public partial class LoginForm : Form
         InitializeComponent();
         NeumorphicTheme.Apply(this);
         CheckFixStore.EnsureSeeded();
+<<<<<<< HEAD
+=======
+        roleComboBox.SelectedIndex = 0;
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
         if (LicenseManager.UsageMode == LicenseUsageMode.Designtime) return;
         AcceptButton = signInButton;
         CancelButton = exitButton;
@@ -17,6 +21,7 @@ public partial class LoginForm : Form
 
     private void signInButton_Click(object? sender, EventArgs e)
     {
+<<<<<<< HEAD
         SignedInUser = null;
         string user = usernameTextBox.Text.Trim();
         string password = passwordTextBox.Text;
@@ -32,6 +37,16 @@ public partial class LoginForm : Form
         if (SignedInUser is null)
         {
             MessageBox.Show(this, "The username or password is invalid.", "Sign-in failed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+=======
+        string user = usernameTextBox.Text.Trim();
+        string password = passwordTextBox.Text;
+        string role = Convert.ToString(roleComboBox.SelectedItem) ?? "";
+
+        SignedInUser = CheckFixStore.Authenticate(user, password, role);
+        if (SignedInUser is null)
+        {
+            MessageBox.Show(this, "Use the demo account for the selected role. Password: checkfix123", "Sign-in failed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
             passwordTextBox.SelectAll();
             passwordTextBox.Focus();
             return;

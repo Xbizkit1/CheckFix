@@ -93,6 +93,7 @@ internal static class ReceiptPrinter
         Show(owner, "CheckFix repair invoice", body);
     }
 
+<<<<<<< HEAD
     public static void ShowRepairJobSheet(IWin32Window owner, RepairTicket ticket)
     {
         CustomerDevice? device = ShopStore.Devices.FirstOrDefault(item => item.DeviceId == ticket.DeviceId);
@@ -114,6 +115,8 @@ internal static class ReceiptPrinter
         Show(owner, "CheckFix repair job sheet", body);
     }
 
+=======
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
     public static void ShowBuybackReceipt(IWin32Window owner, BuybackTransaction transaction)
     {
         string body = string.Join(Environment.NewLine,

@@ -37,6 +37,7 @@ public static class MySqlPersistence
         return Convert.ToInt32(await command.ExecuteScalarAsync(cancellationToken)) == 1;
     }
 
+<<<<<<< HEAD
     public static async Task CreateInitialManagerAsync(UserAccount account, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(account);
@@ -63,6 +64,8 @@ public static class MySqlPersistence
         CheckFixStore.Users.Add(account);
     }
 
+=======
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
     public static async Task InitializeSchemaAsync(CancellationToken cancellationToken = default)
     {
         string[] schema =
@@ -83,7 +86,11 @@ public static class MySqlPersistence
             "CREATE TABLE IF NOT EXISTS sale_items (sale_item_id VARCHAR(40) PRIMARY KEY, sale_id VARCHAR(40) NOT NULL, sku VARCHAR(60) NOT NULL, serial_number VARCHAR(120) NOT NULL, quantity INT NOT NULL, unit_price DECIMAL(12,2) NOT NULL, warranty_expires VARCHAR(80) NOT NULL, unit_cost DECIMAL(12,2) NOT NULL DEFAULT 0)",
             "CREATE TABLE IF NOT EXISTS buybacks (buyback_id VARCHAR(40) PRIMARY KEY, customer_id VARCHAR(40) NOT NULL, staff VARCHAR(160) NOT NULL, total_value DECIMAL(12,2) NOT NULL, payout_type VARCHAR(40) NOT NULL, bought_at DATETIME NOT NULL)",
             "CREATE TABLE IF NOT EXISTS buyback_items (item_id VARCHAR(40) PRIMARY KEY, buyback_id VARCHAR(40) NOT NULL, name VARCHAR(200) NOT NULL, category VARCHAR(80) NOT NULL, serial_number VARCHAR(120) NOT NULL, item_condition VARCHAR(80) NOT NULL, value DECIMAL(12,2) NOT NULL, tested BOOLEAN NOT NULL)",
+<<<<<<< HEAD
             "CREATE TABLE IF NOT EXISTS repair_tickets (ticket_id VARCHAR(40) PRIMARY KEY, customer_id VARCHAR(40) NOT NULL, device_id VARCHAR(40) NOT NULL, symptoms TEXT NOT NULL, intake_condition TEXT NOT NULL, accessories TEXT NOT NULL, diagnostic_fee DECIMAL(12,2) NOT NULL, technician VARCHAR(160) NOT NULL, status VARCHAR(40) NOT NULL, approval_status VARCHAR(40) NOT NULL, findings TEXT NOT NULL, labor_hours DECIMAL(8,2) NOT NULL, labor_rate DECIMAL(12,2) NOT NULL, approved_estimate DECIMAL(12,2) NOT NULL, parts_allocated BOOLEAN NOT NULL, payment_complete BOOLEAN NOT NULL, created_at DATETIME NOT NULL, test_checklist TEXT NOT NULL, quote_approval_by VARCHAR(160) NOT NULL DEFAULT '', quote_approval_channel VARCHAR(40) NOT NULL DEFAULT '', quote_approval_note TEXT NULL, quote_approval_at DATETIME NULL, amount_paid DECIMAL(12,2) NOT NULL DEFAULT 0, payment_method VARCHAR(40) NOT NULL DEFAULT '', paid_at DATETIME NULL, invoice_number VARCHAR(40) NOT NULL DEFAULT '', service_warranty_expires DATE NULL, completed_at DATETIME NULL, due_date DATE NULL, work_notes TEXT NULL)",
+=======
+            "CREATE TABLE IF NOT EXISTS repair_tickets (ticket_id VARCHAR(40) PRIMARY KEY, customer_id VARCHAR(40) NOT NULL, device_id VARCHAR(40) NOT NULL, symptoms TEXT NOT NULL, intake_condition TEXT NOT NULL, accessories TEXT NOT NULL, diagnostic_fee DECIMAL(12,2) NOT NULL, technician VARCHAR(160) NOT NULL, status VARCHAR(40) NOT NULL, approval_status VARCHAR(40) NOT NULL, findings TEXT NOT NULL, labor_hours DECIMAL(8,2) NOT NULL, labor_rate DECIMAL(12,2) NOT NULL, approved_estimate DECIMAL(12,2) NOT NULL, parts_allocated BOOLEAN NOT NULL, payment_complete BOOLEAN NOT NULL, created_at DATETIME NOT NULL, test_checklist TEXT NOT NULL, quote_approval_by VARCHAR(160) NOT NULL DEFAULT '', quote_approval_channel VARCHAR(40) NOT NULL DEFAULT '', quote_approval_note TEXT NULL, quote_approval_at DATETIME NULL, amount_paid DECIMAL(12,2) NOT NULL DEFAULT 0, payment_method VARCHAR(40) NOT NULL DEFAULT '', paid_at DATETIME NULL, invoice_number VARCHAR(40) NOT NULL DEFAULT '', service_warranty_expires DATE NULL, completed_at DATETIME NULL)",
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
             "CREATE TABLE IF NOT EXISTS repair_part_requests (ticket_id VARCHAR(40) NOT NULL, sku VARCHAR(60) NOT NULL, quantity INT NOT NULL, PRIMARY KEY(ticket_id,sku))",
             "CREATE TABLE IF NOT EXISTS repair_parts_used (id VARCHAR(40) PRIMARY KEY, ticket_id VARCHAR(40) NOT NULL, sku VARCHAR(60) NOT NULL, quantity INT NOT NULL, unit_cost DECIMAL(12,2) NOT NULL)",
             "CREATE TABLE IF NOT EXISTS suppliers (supplier_id VARCHAR(40) PRIMARY KEY, name VARCHAR(160) NOT NULL, contact_email VARCHAR(254) NOT NULL, phone VARCHAR(60) NOT NULL)",
@@ -111,8 +118,11 @@ public static class MySqlPersistence
         await EnsureColumnAsync(connection, "repair_tickets", "invoice_number", "VARCHAR(40) NOT NULL DEFAULT ''");
         await EnsureColumnAsync(connection, "repair_tickets", "service_warranty_expires", "DATE NULL");
         await EnsureColumnAsync(connection, "repair_tickets", "completed_at", "DATETIME NULL");
+<<<<<<< HEAD
         await EnsureColumnAsync(connection, "repair_tickets", "due_date", "DATE NULL");
         await EnsureColumnAsync(connection, "repair_tickets", "work_notes", "TEXT NULL");
+=======
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
     }
 
     /// <summary>Loads saved records and returns false when this database has no app records yet.</summary>
@@ -127,7 +137,11 @@ public static class MySqlPersistence
         CheckFixStore.Reservations.Clear(); CheckFixStore.Checkouts.Clear(); CheckFixStore.Payments.Clear(); CheckFixStore.InventoryEvents.Clear(); CheckFixStore.Reminders.Clear(); CheckFixStore.WorkOrders.Clear();
         ShopStore.Customers.Clear(); ShopStore.Devices.Clear(); ShopStore.Sales.Clear(); ShopStore.Buybacks.Clear(); ShopStore.Repairs.Clear(); ShopStore.Suppliers.Clear(); ShopStore.StockMovements.Clear();
         await ReadAsync(connection, "SELECT user_id,username,display_name,role,department,borrower_id,is_active,password_salt,password_hash FROM users", r =>
+<<<<<<< HEAD
             CheckFixStore.Users.Add(UserAccount.Restore(S(r,0),S(r,1),S(r,2),S(r,3),S(r,4),S(r,5),B(r,6),Convert.FromBase64String(S(r,7)),Convert.FromBase64String(S(r,8)))));
+=======
+            CheckFixStore.Users.Add(new UserAccount(S(r,0),S(r,1),S(r,2),S(r,3),S(r,4),S(r,5),B(r,6),Convert.FromBase64String(S(r,7)),Convert.FromBase64String(S(r,8)))));
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
         foreach (UserAccount account in CheckFixStore.Users.Where(user => user.Role == "Borrower").ToList()) CheckFixStore.Users.Remove(account);
         await ReadAsync(connection, "SELECT borrower_id,full_name,department,email,phone,borrowing_limit,is_active,suspension_reason,has_unresolved_damage FROM borrowers", r =>
         {
@@ -141,6 +155,11 @@ public static class MySqlPersistence
             EquipmentItem p = new(S(r,0),S(r,1),S(r,2),S(r,3),S(r,4),S(r,5),S(r,6),D(r,7),M(r,8),S(r,9),S(r,10),S(r,11),S(r,12),I(r,13),S(r,14));
             p.LastAdjustmentReason = S(r,15); p.RetailPrice=M(r,16); if(p.RetailPrice<=0&&p.Cost>0)p.RetailPrice=decimal.Round(p.Cost*1.18m,2); p.ReorderThreshold=I(r,17); p.KeySpecs=S(r,18); if(!string.IsNullOrWhiteSpace(S(r,19)))p.SerialNumber=S(r,19); CheckFixStore.Parts.Add(p); CheckFixStore.AddCategory(p.Category); CheckFixStore.AddLocation(p.Location);
         });
+<<<<<<< HEAD
+=======
+        CheckFixStore.AddExpandedProducts();
+        CheckFixStore.EnsureProductImagePaths();
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
         await ReadAsync(connection, "SELECT request_id,asset_tag,borrower_id,pickup_date,return_date,status,quantity FROM reservations", r =>
             CheckFixStore.Reservations.Add(new(S(r,0),S(r,1),S(r,2),D(r,3),D(r,4),S(r,5),I(r,6))));
         await ReadAsync(connection, "SELECT checkout_id,asset_tag,borrower_id,checkout_date,due_date,issuing_staff,checkout_condition,reservation_id,quantity,status,return_date,return_condition,accessories,issue_notes,return_photo_path,issue_resolution,penalty FROM checkouts", r =>
@@ -166,11 +185,20 @@ public static class MySqlPersistence
         await ReadAsync(connection,"SELECT sale_item_id,sale_id,sku,serial_number,quantity,unit_price,warranty_expires,unit_cost FROM sale_items",r=>{var sale=ShopStore.Sales.FirstOrDefault(x=>x.SaleId==S(r,1));if(sale!=null)sale.Items.Add(new SaleItem(S(r,0),S(r,1),S(r,2),S(r,3),I(r,4),M(r,5),S(r,6)){UnitCost=M(r,7)});});
         await ReadAsync(connection,"SELECT buyback_id,customer_id,staff,total_value,payout_type,bought_at FROM buybacks",r=>ShopStore.Buybacks.Add(new(S(r,0),S(r,1),S(r,2),M(r,3),S(r,4),Convert.ToDateTime(r.GetValue(5)))));
         await ReadAsync(connection,"SELECT item_id,buyback_id,name,category,serial_number,item_condition,value,tested FROM buyback_items",r=>{var b=ShopStore.Buybacks.FirstOrDefault(x=>x.BuybackId==S(r,1));b?.Items.Add(new(S(r,0),S(r,1),S(r,2),S(r,3),S(r,4),S(r,5),M(r,6),B(r,7)));});
+<<<<<<< HEAD
         await ReadAsync(connection,"SELECT ticket_id,customer_id,device_id,symptoms,intake_condition,accessories,diagnostic_fee,technician,status,approval_status,findings,labor_hours,labor_rate,approved_estimate,parts_allocated,payment_complete,created_at,test_checklist,quote_approval_by,quote_approval_channel,quote_approval_note,quote_approval_at,amount_paid,payment_method,paid_at,invoice_number,service_warranty_expires,completed_at,due_date,work_notes FROM repair_tickets",r=>{var t=new RepairTicket(S(r,0),S(r,1),S(r,2),S(r,3),S(r,4),S(r,5),M(r,6),S(r,7)){Status=S(r,8),ApprovalStatus=S(r,9),Findings=S(r,10),LaborHours=M(r,11),LaborRate=M(r,12),ApprovedEstimate=M(r,13),PartsAllocated=B(r,14),PaymentComplete=B(r,15),CreatedAt=Convert.ToDateTime(r.GetValue(16)),QuoteApprovalBy=S(r,18),QuoteApprovalChannel=S(r,19),QuoteApprovalNote=S(r,20),QuoteApprovalAt=ND(r,21),AmountPaid=M(r,22),PaymentMethod=S(r,23),PaidAt=ND(r,24),InvoiceNumber=S(r,25),ServiceWarrantyExpires=S(r,26),CompletedAt=ND(r,27),DueDate=ND(r,28),WorkNotes=S(r,29)};foreach(string item in S(r,17).Split('\n',StringSplitOptions.RemoveEmptyEntries))t.TestChecklist.Add(item);ShopStore.Repairs.Add(t);});
+=======
+        await ReadAsync(connection,"SELECT ticket_id,customer_id,device_id,symptoms,intake_condition,accessories,diagnostic_fee,technician,status,approval_status,findings,labor_hours,labor_rate,approved_estimate,parts_allocated,payment_complete,created_at,test_checklist,quote_approval_by,quote_approval_channel,quote_approval_note,quote_approval_at,amount_paid,payment_method,paid_at,invoice_number,service_warranty_expires,completed_at FROM repair_tickets",r=>{var t=new RepairTicket(S(r,0),S(r,1),S(r,2),S(r,3),S(r,4),S(r,5),M(r,6),S(r,7)){Status=S(r,8),ApprovalStatus=S(r,9),Findings=S(r,10),LaborHours=M(r,11),LaborRate=M(r,12),ApprovedEstimate=M(r,13),PartsAllocated=B(r,14),PaymentComplete=B(r,15),CreatedAt=Convert.ToDateTime(r.GetValue(16)),QuoteApprovalBy=S(r,18),QuoteApprovalChannel=S(r,19),QuoteApprovalNote=S(r,20),QuoteApprovalAt=ND(r,21),AmountPaid=M(r,22),PaymentMethod=S(r,23),PaidAt=ND(r,24),InvoiceNumber=S(r,25),ServiceWarrantyExpires=S(r,26),CompletedAt=ND(r,27)};foreach(string item in S(r,17).Split('\n',StringSplitOptions.RemoveEmptyEntries))t.TestChecklist.Add(item);ShopStore.Repairs.Add(t);});
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
         await ReadAsync(connection,"SELECT ticket_id,sku,quantity FROM repair_part_requests",r=>{var t=ShopStore.Repairs.FirstOrDefault(x=>x.TicketId==S(r,0));t?.RequestedParts.Add(new(S(r,0),S(r,1),I(r,2)));});
         await ReadAsync(connection,"SELECT id,ticket_id,sku,quantity,unit_cost FROM repair_parts_used",r=>{var t=ShopStore.Repairs.FirstOrDefault(x=>x.TicketId==S(r,1));t?.PartsUsed.Add(new(S(r,0),S(r,1),S(r,2),I(r,3),M(r,4)));});
         await ReadAsync(connection,"SELECT supplier_id,name,contact_email,phone FROM suppliers",r=>ShopStore.Suppliers.Add(new(S(r,0),S(r,1),S(r,2),S(r,3))));
         await ReadAsync(connection,"SELECT movement_id,sku,movement_type,quantity,unit_cost,reference_id,recorded_by,recorded_at FROM stock_movements",r=>ShopStore.StockMovements.Add(new(S(r,0),S(r,1),S(r,2),I(r,3),M(r,4),S(r,5),S(r,6),Convert.ToDateTime(r.GetValue(7)))));
+<<<<<<< HEAD
+=======
+        if(ShopStore.Customers.Count==0) foreach(Borrower b in CheckFixStore.Borrowers) ShopStore.Customers.Add(new("CUS-"+b.BorrowerId,b.FullName,b.Email,b.Phone));
+        if(ShopStore.Suppliers.Count==0) ShopStore.Suppliers.Add(new("SUP-001","Demo Components Wholesale","sales@example.org","555-0201"));
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
         await using (MySqlCommand settings = new("SELECT setting_key,setting_value FROM app_settings", connection))
         await using (MySqlDataReader reader = await settings.ExecuteReaderAsync(cancellationToken))
             while (await reader.ReadAsync(cancellationToken))
@@ -187,6 +215,11 @@ public static class MySqlPersistence
             }
         foreach (Borrower borrower in CheckFixStore.Borrowers) CheckFixStore.RefreshBorrowerStanding(borrower);
         foreach (EquipmentItem item in CheckFixStore.Parts) CheckFixStore.RecalculatePartStatus(item.AssetTag);
+<<<<<<< HEAD
+=======
+        CheckFixStore.MarkLoadedFromDatabase();
+        ShopStore.MarkLoadedFromDatabase();
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
         return true;
     }
 
@@ -231,6 +264,7 @@ public static class MySqlPersistence
             foreach(var d in ShopStore.Devices) await ExecuteAsync(connection,transaction,"INSERT INTO customer_devices VALUES (@id,@customer,@type,@make,@model,@serial,@specs)",cancellationToken,("@id",d.DeviceId),("@customer",d.CustomerId),("@type",d.DeviceType),("@make",d.Make),("@model",d.Model),("@serial",d.SerialNumber),("@specs",d.Specs));
             foreach(var s in ShopStore.Sales){await ExecuteAsync(connection,transaction,"INSERT INTO retail_sales VALUES (@id,@customer,@cashier,@method,@subtotal,@discount,@tax,@at)",cancellationToken,("@id",s.SaleId),("@customer",s.CustomerId),("@cashier",s.Cashier),("@method",s.PaymentMethod),("@subtotal",s.Subtotal),("@discount",s.Discount),("@tax",s.Tax),("@at",s.SoldAt));foreach(var i in s.Items)await ExecuteAsync(connection,transaction,"INSERT INTO sale_items (sale_item_id,sale_id,sku,serial_number,quantity,unit_price,warranty_expires,unit_cost) VALUES (@id,@sale,@sku,@serial,@qty,@price,@warranty,@cost)",cancellationToken,("@id",i.SaleItemId),("@sale",i.SaleId),("@sku",i.Sku),("@serial",i.SerialNumber),("@qty",i.Quantity),("@price",i.UnitPrice),("@warranty",i.WarrantyExpires),("@cost",i.UnitCost));}
             foreach(var b in ShopStore.Buybacks){await ExecuteAsync(connection,transaction,"INSERT INTO buybacks VALUES (@id,@customer,@staff,@value,@type,@at)",cancellationToken,("@id",b.BuybackId),("@customer",b.CustomerId),("@staff",b.Staff),("@value",b.TotalValue),("@type",b.PayoutType),("@at",b.BoughtAt));foreach(var i in b.Items)await ExecuteAsync(connection,transaction,"INSERT INTO buyback_items VALUES (@id,@buyback,@name,@category,@serial,@condition,@value,@tested)",cancellationToken,("@id",i.ItemId),("@buyback",i.BuybackId),("@name",i.Name),("@category",i.Category),("@serial",i.SerialNumber),("@condition",i.Condition),("@value",i.Value),("@tested",i.Tested));}
+<<<<<<< HEAD
             foreach (var t in ShopStore.Repairs)
             {
                 await ExecuteAsync(connection, transaction,
@@ -252,6 +286,9 @@ public static class MySqlPersistence
                     await ExecuteAsync(connection, transaction, "INSERT INTO repair_parts_used VALUES (@id,@ticket,@sku,@qty,@cost)", cancellationToken,
                         ("@id", i.Id), ("@ticket", i.TicketId), ("@sku", i.Sku), ("@qty", i.Quantity), ("@cost", i.UnitCost));
             }
+=======
+            foreach(var t in ShopStore.Repairs){await ExecuteAsync(connection,transaction,"INSERT INTO repair_tickets (ticket_id,customer_id,device_id,symptoms,intake_condition,accessories,diagnostic_fee,technician,status,approval_status,findings,labor_hours,labor_rate,approved_estimate,parts_allocated,payment_complete,created_at,test_checklist,quote_approval_by,quote_approval_channel,quote_approval_note,quote_approval_at,amount_paid,payment_method,paid_at,invoice_number,service_warranty_expires,completed_at) VALUES (@id,@customer,@device,@symptoms,@condition,@accessories,@fee,@tech,@status,@approval,@findings,@hours,@rate,@estimate,@allocated,@paid,@created,@checklist,@approvalBy,@approvalChannel,@approvalNote,@approvalAt,@amountPaid,@paymentMethod,@paidAt,@invoice,@warranty,@completedAt)",cancellationToken,("@id",t.TicketId),("@customer",t.CustomerId),("@device",t.DeviceId),("@symptoms",t.Symptoms),("@condition",t.IntakeCondition),("@accessories",t.Accessories),("@fee",t.DiagnosticFee),("@tech",t.Technician),("@status",t.Status),("@approval",t.ApprovalStatus),("@findings",t.Findings),("@hours",t.LaborHours),("@rate",t.LaborRate),("@estimate",t.ApprovedEstimate),("@allocated",t.PartsAllocated),("@paid",t.PaymentComplete),("@created",t.CreatedAt),("@checklist",string.Join("\n",t.TestChecklist)),("@approvalBy",t.QuoteApprovalBy),("@approvalChannel",t.QuoteApprovalChannel),("@approvalNote",t.QuoteApprovalNote),("@approvalAt",t.QuoteApprovalAt),("@amountPaid",t.AmountPaid),("@paymentMethod",t.PaymentMethod),("@paidAt",t.PaidAt),("@invoice",t.InvoiceNumber),("@warranty",DateTime.TryParse(t.ServiceWarrantyExpires,out DateTime warranty)?warranty.Date:DBNull.Value),("@completedAt",t.CompletedAt));foreach(var i in t.RequestedParts)await ExecuteAsync(connection,transaction,"INSERT INTO repair_part_requests VALUES (@ticket,@sku,@qty)",cancellationToken,("@ticket",i.TicketId),("@sku",i.Sku),("@qty",i.Quantity));foreach(var i in t.PartsUsed)await ExecuteAsync(connection,transaction,"INSERT INTO repair_parts_used VALUES (@id,@ticket,@sku,@qty,@cost)",cancellationToken,("@id",i.Id),("@ticket",i.TicketId),("@sku",i.Sku),("@qty",i.Quantity),("@cost",i.UnitCost));}
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
             foreach(var s in ShopStore.Suppliers) await ExecuteAsync(connection,transaction,"INSERT INTO suppliers VALUES (@id,@name,@email,@phone)",cancellationToken,("@id",s.SupplierId),("@name",s.Name),("@email",s.ContactEmail),("@phone",s.Phone));
             foreach(var m in ShopStore.StockMovements) await ExecuteAsync(connection,transaction,"INSERT INTO stock_movements VALUES (@id,@sku,@type,@qty,@cost,@ref,@by,@at)",cancellationToken,("@id",m.MovementId),("@sku",m.Sku),("@type",m.Type),("@qty",m.Quantity),("@cost",m.UnitCost),("@ref",m.Reference),("@by",m.RecordedBy),("@at",m.RecordedAt));
             await ExecuteAsync(connection,transaction,"INSERT INTO app_settings VALUES ('maximum_checkout_days',@days),('default_borrowing_limit',@limit),('daily_overdue_penalty',@fee),('sales_tax_rate',@tax),('default_markup_rate',@markup),('low_stock_threshold',@reorder),('default_labor_rate',@labor),('service_warranty_months',@warranty)",cancellationToken,

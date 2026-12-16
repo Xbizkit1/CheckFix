@@ -11,12 +11,19 @@ public sealed partial class RetailOperationsForm : Form
     private Dictionary<string, string> entryValues = new(StringComparer.OrdinalIgnoreCase);
     private DateTimePicker reportFrom = null!;
     private DateTimePicker reportTo = null!;
+<<<<<<< HEAD
     private TextBox stockSearch = null!;
+=======
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
 
     public RetailOperationsForm()
     {
         InitializeComponent();
         NeumorphicTheme.Apply(this);
+<<<<<<< HEAD
+=======
+        if (System.ComponentModel.LicenseManager.UsageMode == System.ComponentModel.LicenseUsageMode.Designtime) return;
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
         user = new UserAccount("DESIGN", "design", "", "Designer Preview", "Admin / Shop Manager", "Design");
         ShopStore.EnsureSeeded();
         BuildWorkspace(0);
@@ -35,6 +42,7 @@ public sealed partial class RetailOperationsForm : Form
         tabs.TabPages.Clear();
         AddTab("POS sales", "RetailSales", new[] { "SALE", "CUSTOMER", "CASHIER", "PAYMENT", "SUBTOTAL", "DISCOUNT", "TAX", "TOTAL", "DATE" }, SalesAction, null, IsTech);
         AddTab("Buybacks", "Buybacks", new[] { "BUYBACK", "CUSTOMER", "PART", "SERIAL", "CONDITION", "VALUE", "PAYOUT", "TESTED", "DATE" }, BuybackAction, null, IsTech);
+<<<<<<< HEAD
         AddTab("Repair tickets", "Repairs", new[] { "TICKET", "CUSTOMER", "DEVICE", "SYMPTOMS", "TECHNICIAN", "STATUS", "APPROVAL", "ESTIMATE", "TOTAL", "OPENED", "DUE" }, IntakeAction, DiagnoseAction, false);
         AddTab("Customers and devices", "Customers", new[] { "CUSTOMER ID", "NAME", "EMAIL", "PHONE", "STORE CREDIT", "DEVICE COUNT", "PURCHASES", "REPAIRS" }, CustomerAction, DeviceAction, IsTech);
         AddTab("Suppliers and stock", "Stock", new[] { "SKU", "PART", "CONDITION", "COST", "RETAIL", "QTY", "REORDER AT", "LOCATION", "SUPPLIER" }, RestockAction, ManageSupplierAction, !IsManager);
@@ -45,6 +53,12 @@ public sealed partial class RetailOperationsForm : Form
             "UNIT PRICE", "LINE TOTAL", "SUBTOTAL", "DISCOUNT", "TAX", "SALE TOTAL",
             "PAYMENT METHOD", "CASHIER", "WARRANTY THROUGH"
         }, () => { }, null, true);
+=======
+        AddTab("Repair tickets", "Repairs", new[] { "TICKET", "CUSTOMER", "DEVICE", "SYMPTOMS", "TECHNICIAN", "STATUS", "APPROVAL", "ESTIMATE", "TOTAL", "OPENED" }, IntakeAction, DiagnoseAction, false);
+        AddTab("Customers and devices", "Customers", new[] { "CUSTOMER ID", "NAME", "EMAIL", "PHONE", "STORE CREDIT", "DEVICE COUNT", "PURCHASES", "REPAIRS" }, CustomerAction, DeviceAction, IsTech);
+        AddTab("Suppliers and stock", "Stock", new[] { "SKU", "PART", "CONDITION", "COST", "RETAIL", "QTY", "REORDER AT", "LOCATION", "SUPPLIER" }, RestockAction, ManageSupplierAction, !IsManager);
+        AddTab("Dashboard and reports", "Reports", new[] { "METRIC", "VALUE", "DETAIL" }, ExportReport, null, false);
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
         tabs.SelectedIndexChanged += (_, _) => RefreshAll();
         FormClosed += async (_, _) =>
         {
@@ -80,9 +94,12 @@ public sealed partial class RetailOperationsForm : Form
             var closeJob = new NeumorphicButton { Text = IsTech ? "Complete / quality check" : "Approve quote / invoice", Location = new Point(510, 92), Size = new Size(240, 40) };
             closeJob.Click += (_, _) => { if (IsTech) CompleteRepair(); else ApproveOrInvoice(); RefreshAll(); };
             page.Controls.Add(closeJob);
+<<<<<<< HEAD
             var printJob = new NeumorphicButton { Text = "Print job sheet", Location = new Point(764, 92), Size = new Size(170, 40) };
             printJob.Click += (_, _) => PrintRepairJobSheet();
             page.Controls.Add(printJob);
+=======
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
         }
         if (key == "Stock" && IsManager)
         {
@@ -92,6 +109,7 @@ public sealed partial class RetailOperationsForm : Form
         }
         if (key == "Stock")
         {
+<<<<<<< HEAD
             stockSearch = new TextBox
             {
                 Location = new Point(510, 98),
@@ -101,6 +119,8 @@ public sealed partial class RetailOperationsForm : Form
             };
             stockSearch.TextChanged += (_, _) => RefreshStock();
             page.Controls.Add(stockSearch);
+=======
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
             var history = new NeumorphicButton { Text = "Restock history", Location = new Point(1000, 92), Size = new Size(180, 40) };
             history.Click += (_, _) => ShowRestockHistory(); page.Controls.Add(history);
         }
@@ -125,6 +145,7 @@ public sealed partial class RetailOperationsForm : Form
             RetailSale? sale = ShopStore.Sales.FirstOrDefault(x => x.SaleId == saleId);
             if (sale != null) ReceiptPrinter.ShowRetailReceipt(this, sale);
         };
+<<<<<<< HEAD
         if (key == "RecentPurchases")
         {
             hint.Text = "Itemized details for the latest 30 POS sales, newest first. Double-click any item or select it to reprint the full sale receipt.";
@@ -140,6 +161,8 @@ public sealed partial class RetailOperationsForm : Form
                 if (e.RowIndex >= 0) ReprintSelectedPurchase();
             };
         }
+=======
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
         if (key == "Buybacks") grid.CellDoubleClick += (_, e) =>
         {
             if (e.RowIndex < 0) return;
@@ -163,6 +186,7 @@ public sealed partial class RetailOperationsForm : Form
     {
         Rows("RetailSales").Clear();
         foreach (var sale in ShopStore.Sales.OrderByDescending(x => x.SoldAt)) Rows("RetailSales").Add(sale.SaleId, ShopStore.Customer(sale.CustomerId)?.Name ?? "", sale.Cashier, sale.PaymentMethod, sale.Subtotal.ToString("C"), sale.Discount.ToString("C"), sale.Tax.ToString("C"), sale.Total.ToString("C"), sale.SoldAt.ToString("g"));
+<<<<<<< HEAD
         Rows("RecentPurchases").Clear();
         foreach (RetailSale sale in ShopStore.Sales.OrderByDescending(x => x.SoldAt).Take(30))
         {
@@ -216,6 +240,24 @@ public sealed partial class RetailOperationsForm : Form
         if (sale != null) ReceiptPrinter.ShowRetailReceipt(this, sale);
     }
 
+=======
+        Rows("Buybacks").Clear();
+        foreach (var buyback in ShopStore.Buybacks.OrderByDescending(x => x.BoughtAt)) foreach (var item in buyback.Items) Rows("Buybacks").Add(buyback.BuybackId, ShopStore.Customer(buyback.CustomerId)?.Name ?? "", item.Name, item.SerialNumber, item.Condition, item.Value.ToString("C"), buyback.PayoutType, item.Tested ? "Yes" : "No", buyback.BoughtAt.ToString("g"));
+        Rows("Repairs").Clear();
+        foreach (var t in ShopStore.Repairs.Where(x => !IsTech || x.Technician.Equals(user.DisplayName, StringComparison.OrdinalIgnoreCase)).OrderByDescending(x => x.CreatedAt)) Rows("Repairs").Add(t.TicketId, ShopStore.Customer(t.CustomerId)?.Name ?? "", DeviceLabel(t.DeviceId), t.Symptoms, t.Technician, t.Status, t.ApprovalStatus, t.ApprovedEstimate.ToString("C"), t.Total.ToString("C"), t.CreatedAt.ToString("g"));
+        Rows("Customers").Clear();
+        foreach (var c in ShopStore.Customers) Rows("Customers").Add(c.CustomerId, c.Name, c.Email, c.Phone, c.StoreCredit.ToString("C"), ShopStore.Devices.Count(d => d.CustomerId == c.CustomerId), ShopStore.Sales.Count(s => s.CustomerId == c.CustomerId), ShopStore.Repairs.Count(t => t.CustomerId == c.CustomerId));
+        Rows("Stock").Clear();
+        foreach (var p in CheckFixStore.Parts)
+        {
+            var latest = ShopStore.StockMovements.Where(m => m.Sku == p.AssetTag && m.Type == "Supplier Restock").OrderByDescending(m => m.RecordedAt).FirstOrDefault();
+            Rows("Stock").Add(p.AssetTag,p.Name,p.Condition,p.Cost.ToString("C"),p.RetailPrice.ToString("C"),p.Quantity,p.ReorderThreshold,p.Location, latest == null ? "—" : ShopStore.Suppliers.FirstOrDefault(s => s.SupplierId == latest.Reference)?.Name ?? latest.Reference);
+        }
+        RefreshReports();
+    }
+
+    private DataGridViewRowCollection Rows(string key) => grids[key].Rows;
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
     private void Metric(string a,string b,string c) => grids["Reports"].Rows.Add(a,b,c);
     private void RefreshReports()
     {
@@ -232,8 +274,11 @@ public sealed partial class RetailOperationsForm : Form
         Metric("Reporting period", $"{from:d} – {through:d}", "Sales and buybacks by transaction date; repairs by opened/completed date");
         Metric("Retail sales revenue", sales.Sum(s => s.Total).ToString("C"), $"{sales.Length} transactions");
         Metric("Estimated gross profit", (sales.Sum(s => s.Subtotal - s.Discount) - cost).ToString("C"), "Sales before tax less saved unit cost; legacy items may use current catalog cost");
+<<<<<<< HEAD
         AddSalesTrend(sales, from, through);
         AddBuybackTrend(buybacks, from, through);
+=======
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
         Metric("Average sale value", (sales.Length == 0 ? 0 : sales.Average(s => s.Total)).ToString("C"), "For selected reporting period");
         var topSku = sales.SelectMany(s => s.Items).GroupBy(i => i.Sku).OrderByDescending(g => g.Sum(i => i.Quantity)).FirstOrDefault();
         Metric("Top selling SKU", topSku?.Key ?? "—", topSku == null ? "No sales in this period" : $"{topSku.Sum(i => i.Quantity)} units");
@@ -243,6 +288,7 @@ public sealed partial class RetailOperationsForm : Form
         var turnaround = completed.Where(r => r.CompletedAt.HasValue).Select(r => (r.CompletedAt!.Value - r.CreatedAt).TotalHours).ToArray();
         Metric("Average repair turnaround", turnaround.Length == 0 ? "—" : TimeSpan.FromHours(turnaround.Average()).TotalDays.ToString("0.0") + " days", "Based on completed tickets in period");
         Metric("Open technician workload", ShopStore.Repairs.Where(r => r.Status is not ("Completed" or "Cancelled")).GroupBy(r => r.Technician).OrderBy(g => g.Key).Select(g => $"{g.Key}: {g.Count()}").DefaultIfEmpty("No open work").Aggregate((a,b) => a + "; " + b), "Current open tickets");
+<<<<<<< HEAD
         EquipmentItem[] inventory = CheckFixStore.Parts.ToArray();
         Metric("Inventory stock valuation", inventory.Sum(p => p.Quantity * p.Cost).ToString("C"), $"Retail value {inventory.Sum(p => p.Quantity * p.RetailPrice):C}; {inventory.Sum(p => p.Quantity)} units on hand");
         EquipmentItem[] lowStock = CheckFixStore.Parts.Where(p => p.Quantity <= p.ReorderThreshold).OrderBy(p => p.Quantity).ToArray();
@@ -275,6 +321,12 @@ public sealed partial class RetailOperationsForm : Form
         foreach (var group in groups)
             Metric(monthly ? $"Buybacks {group.Key:yyyy-MM}" : $"Buybacks {group.Key:yyyy-MM-dd}", group.Sum(b => b.TotalValue).ToString("C"), $"{group.Count()} transaction(s); cash {group.Where(b => b.PayoutType == "Cash").Sum(b => b.TotalValue):C}; store credit {group.Where(b => b.PayoutType == "Store Credit").Sum(b => b.TotalValue):C}");
     }
+=======
+        Metric("Low-stock alerts", CheckFixStore.Parts.Count(p => p.Quantity <= p.ReorderThreshold).ToString(), string.Join(", ", CheckFixStore.Parts.Where(p => p.Quantity <= p.ReorderThreshold).Select(p => p.AssetTag)));
+        Metric("Waiting for parts", ShopStore.Repairs.Count(r => r.Status == "Waiting for Parts").ToString(), "Approved jobs not yet allocated");
+        Metric("Ready for pickup", ShopStore.Repairs.Count(r => r.Status == "Ready for Pickup").ToString(), "Repairs awaiting final payment and release");
+    }
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
     private string DeviceLabel(string id) { var d=ShopStore.Devices.FirstOrDefault(x=>x.DeviceId==id); return d==null?"—":$"{d.Make} {d.Model} ({d.SerialNumber})"; }
 
     private void SalesAction()
@@ -316,10 +368,17 @@ public sealed partial class RetailOperationsForm : Form
     {
         if(!ShowEntry("Buyback / trade-in",new EntryField("customer","Customer account — Person selling or trading in the component.","choice",ShopStore.Customers.Select(c=>$"{c.CustomerId} — {c.Name}").ToArray()),new EntryField("name","Component name — Product name used on the intake record.","text"),new EntryField("category","Component category — Choose the closest PC part type.","choice",new[]{"CPU","GPU","RAM","Motherboard","Storage","PSU","Case","Peripherals","Other"}),new EntryField("serial","Serial number — Unique manufacturer or product identifier, when present.","text"),new EntryField("condition","Condition grade — Select the inspected physical and working condition.","choice",new[]{"Open Box","Refurbished","Used/Tested","For Parts/Defective"}),new EntryField("value","Agreed buyback value — Amount paid or credited for this component.","decimal",Minimum:0,Maximum:100000000,Initial:"0"),new EntryField("payout","Payout type — Choose cash or store credit for the customer.","choice",new[]{"Cash","Store Credit"}),new EntryField("tested","Tested and verified working — Check only after completing a functional test.","check")))return;
         string customerId=EntryValue("customer").Split(' ')[0];string name=EntryValue("name");string category=EntryValue("category");string serial=EntryValue("serial");string condition=EntryValue("condition");decimal value=EntryDecimal("value");string payout=EntryValue("payout");bool tested=EntryBool("tested");
+<<<<<<< HEAD
         if(string.IsNullOrWhiteSpace(name)||string.IsNullOrWhiteSpace(category)||string.IsNullOrWhiteSpace(serial)||value<=0||payout is not ("Cash" or "Store Credit")||ShopStore.Customer(customerId)==null) {Warn("Choose a valid customer and payout, complete the item details, and enter a positive buyback value.");return;}
         string id=ShopStore.NextId("BB-",ShopStore.Buybacks.Select(b=>b.BuybackId)); var b=new BuybackTransaction(id,customerId,user.DisplayName,value,payout,DateTime.Now); b.Items.Add(new(ShopStore.NextId("BBI-",ShopStore.Buybacks.SelectMany(x=>x.Items).Select(i=>i.ItemId)),id,name,category,serial,condition,value,tested)); ShopStore.Buybacks.Add(b);
         var customer=ShopStore.Customer(customerId)!; if(payout=="Store Credit") customer.StoreCredit+=value;
         if(tested && condition!="For Parts/Defective") { string sku=ShopStore.NextId(category.ToUpperInvariant()+"-",CheckFixStore.Parts.Select(p=>p.AssetTag)); var part=new EquipmentItem(sku,name,"Customer buyback; tested before sale",category,"Customer buyback",name,serial,DateTime.Today,value,"No warranty stated","Buyback intake",condition,"In Stock",1); part.RetailPrice=decimal.Round(value*(1m+ShopStore.DefaultMarkupRate),2); part.ReorderThreshold=ShopStore.LowStockThreshold; CheckFixStore.Parts.Add(part); RecordStock(part,"Tested Buyback",1,id); }
+=======
+        if(string.IsNullOrWhiteSpace(name)||string.IsNullOrWhiteSpace(category)||string.IsNullOrWhiteSpace(serial)||value<=0||payout=="") {Warn("Complete all buyback fields and enter a positive value.");return;}
+        string id=ShopStore.NextId("BB-",ShopStore.Buybacks.Select(b=>b.BuybackId)); var b=new BuybackTransaction(id,customerId,user.DisplayName,value,payout,DateTime.Now); b.Items.Add(new(ShopStore.NextId("BBI-",ShopStore.Buybacks.SelectMany(x=>x.Items).Select(i=>i.ItemId)),id,name,category,serial,condition,value,tested)); ShopStore.Buybacks.Add(b);
+        var customer=ShopStore.Customer(customerId)!; if(payout=="Store Credit") customer.StoreCredit+=value;
+        if(tested && condition!="For Parts/Defective") { string sku=ShopStore.NextId(category.ToUpperInvariant()+"-",CheckFixStore.Parts.Select(p=>p.AssetTag)); var part=new EquipmentItem(sku,name,"Customer buyback; tested before sale",category,"Customer buyback",name,serial,DateTime.Today,value,"No warranty stated","Buyback intake",condition,"In Stock",1); part.RetailPrice=decimal.Round(value*1.25m,2); part.ReorderThreshold=ShopStore.LowStockThreshold; CheckFixStore.Parts.Add(part); RecordStock(part,"Tested Buyback",1,id); }
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
         MessageBox.Show(this,$"Buyback receipt {id}\n{name}\nSerial: {serial}\nCondition: {condition}\nValue: {value:C}\nPayout: {payout}\nInventory added: {(tested?"Yes":"No, pending test")}","Buyback recorded",MessageBoxButtons.OK,MessageBoxIcon.Information);
         ReceiptPrinter.ShowBuybackReceipt(this,b);
     }
@@ -327,11 +386,19 @@ public sealed partial class RetailOperationsForm : Form
     private void IntakeAction()
     {
         string[] technicians=CheckFixStore.Users.Where(u=>u.IsActive&&u.Role=="Technician").Select(u=>$"{u.UserId} — {u.DisplayName}").Append("Unassigned — assign later").ToArray();
+<<<<<<< HEAD
         if(!ShowEntry("Repair intake ticket",new EntryField("customer","Customer account — Select the owner of the device being brought in for service.","choice",ShopStore.Customers.Select(c=>$"{c.CustomerId} — {c.Name}").ToArray()),new EntryField("type","Device type — Identify whether this is a desktop, laptop, workstation, or other device.","choice",new[]{"Desktop PC","Laptop","Workstation","Other"}),new EntryField("make","Make (manufacturer) — Enter the company that built the device, such as Dell, HP, Lenovo, ASUS, Acer, or Apple.","text"),new EntryField("model","Model name or number — Enter the specific product name or model code, such as ThinkPad T14 or Dell OptiPlex 7090.","text"),new EntryField("serial","Serial number — Enter the unique device identifier from its label or settings; use Unknown if it cannot be found.","text",Initial:"Unknown"),new EntryField("specs","Hardware specifications — Record known processor, memory, storage, graphics, or operating-system details.","multiline"),new EntryField("symptoms","Customer-reported symptoms — Describe what is not working and when the problem occurs, using the customer’s own explanation when possible.","multiline"),new EntryField("condition","Physical condition at intake — Note visible scratches, cracks, dents, missing keys, liquid damage, or other existing damage before service.","text"),new EntryField("accessories","Accessories received with device — List every charger, power cable, adapter, case, or other item left with the shop.","text"),new EntryField("fee","Estimated diagnostic fee — Initial inspection charge in store currency; this is separate from any repair quote.","decimal",Minimum:0,Maximum:10000000,Initial:"0"),new EntryField("dueDate","Target completion date — Set the promised date used to flag overdue repair tickets.","date",Initial:DateTime.Today.AddDays(7).ToString("yyyy-MM-dd")),new EntryField("technician","Assigned technician — Select the staff member responsible for diagnosis, or choose Unassigned to assign the ticket later.","choice",technicians)))return;
         string cust=EntryValue("customer").Split(' ')[0];string deviceType=EntryValue("type");string make=EntryValue("make");string model=EntryValue("model");string serial=EntryValue("serial");string specs=EntryValue("specs");string symptoms=EntryValue("symptoms");string condition=EntryValue("condition");string accessories=EntryValue("accessories");decimal fee=EntryDecimal("fee");DateTime dueDate=DateTime.TryParse(EntryValue("dueDate"),out DateTime parsedDueDate)?parsedDueDate.Date:DateTime.Today.AddDays(7);
         if(new[]{make,model,symptoms,condition}.Any(string.IsNullOrWhiteSpace)||fee<0){Warn("Complete required intake information.");return;}
         string assigned=EntryValue("technician").StartsWith("Unassigned",StringComparison.OrdinalIgnoreCase)?"Unassigned":EntryValue("technician").Split('—').LastOrDefault()?.Trim()??"Unassigned";
         string did=ShopStore.NextId("DEV-",ShopStore.Devices.Select(d=>d.DeviceId)); ShopStore.Devices.Add(new(did,cust,deviceType,make,model,serial,specs)); string tid=ShopStore.NextId("RT-",ShopStore.Repairs.Select(t=>t.TicketId)); var t=new RepairTicket(tid,cust,did,symptoms,condition,accessories,fee,assigned){DueDate=dueDate}; ShopStore.Repairs.Add(t);
+=======
+        if(!ShowEntry("Repair intake ticket",new EntryField("customer","Customer account — Select the owner of the device being brought in for service.","choice",ShopStore.Customers.Select(c=>$"{c.CustomerId} — {c.Name}").ToArray()),new EntryField("type","Device type — Identify whether this is a desktop, laptop, workstation, or other device.","choice",new[]{"Desktop PC","Laptop","Workstation","Other"}),new EntryField("make","Make (manufacturer) — Enter the company that built the device, such as Dell, HP, Lenovo, ASUS, Acer, or Apple.","text"),new EntryField("model","Model name or number — Enter the specific product name or model code, such as ThinkPad T14 or Dell OptiPlex 7090.","text"),new EntryField("serial","Serial number — Enter the unique device identifier from its label or settings; use Unknown if it cannot be found.","text",Initial:"Unknown"),new EntryField("specs","Hardware specifications — Record known processor, memory, storage, graphics, or operating-system details.","multiline"),new EntryField("symptoms","Customer-reported symptoms — Describe what is not working and when the problem occurs, using the customer’s own explanation when possible.","multiline"),new EntryField("condition","Physical condition at intake — Note visible scratches, cracks, dents, missing keys, liquid damage, or other existing damage before service.","text"),new EntryField("accessories","Accessories received with device — List every charger, power cable, adapter, case, or other item left with the shop.","text"),new EntryField("fee","Estimated diagnostic fee — Initial inspection charge in store currency; this is separate from any repair quote.","decimal",Minimum:0,Maximum:10000000,Initial:"0"),new EntryField("technician","Assigned technician — Select the staff member responsible for diagnosis, or choose Unassigned to assign the ticket later.","choice",technicians)))return;
+        string cust=EntryValue("customer").Split(' ')[0];string deviceType=EntryValue("type");string make=EntryValue("make");string model=EntryValue("model");string serial=EntryValue("serial");string specs=EntryValue("specs");string symptoms=EntryValue("symptoms");string condition=EntryValue("condition");string accessories=EntryValue("accessories");decimal fee=EntryDecimal("fee");
+        if(new[]{make,model,symptoms,condition}.Any(string.IsNullOrWhiteSpace)||fee<0){Warn("Complete required intake information.");return;}
+        string assigned=EntryValue("technician").StartsWith("Unassigned",StringComparison.OrdinalIgnoreCase)?"Unassigned":EntryValue("technician").Split('—').LastOrDefault()?.Trim()??"Unassigned";
+        string did=ShopStore.NextId("DEV-",ShopStore.Devices.Select(d=>d.DeviceId)); ShopStore.Devices.Add(new(did,cust,deviceType,make,model,serial,specs)); string tid=ShopStore.NextId("RT-",ShopStore.Repairs.Select(t=>t.TicketId)); var t=new RepairTicket(tid,cust,did,symptoms,condition,accessories,fee,assigned); ShopStore.Repairs.Add(t);
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
         MessageBox.Show(this,$"Repair intake receipt\nTicket: {tid}\nCustomer: {ShopStore.Customer(cust)!.Name}\nDevice: {make} {model}\nStatus: {t.Status}\nApproval: {t.ApprovalStatus}\nDiagnostic fee estimate: {fee:C}","Ticket created",MessageBoxButtons.OK,MessageBoxIcon.Information);
     }
 
@@ -340,6 +407,7 @@ public sealed partial class RetailOperationsForm : Form
         var t=SelectedRepair(); if(t==null)return;
         if(IsTech)
         {
+<<<<<<< HEAD
             if(t.Status is "Completed" or "Cancelled"){Warn("Completed or cancelled tickets cannot be changed.");return;}
             if(t.ApprovalStatus=="Approved"||t.PartsAllocated||t.Status is "Quality Testing" or "Ready for Pickup" or "Completed")
             { RecordRepairWork(t); return; }
@@ -360,6 +428,16 @@ public sealed partial class RetailOperationsForm : Form
             decimal estimate=t.DiagnosticFee+(hours*rate)+requested.Sum(request=>(CheckFixStore.FindPart(request.Key)?.Cost??0m)*request.Value);
             t.Findings=findings;t.WorkNotes=AppendWorkNote(t.WorkNotes,EntryValue("workNotes"));t.LaborHours=hours;t.LaborRate=rate;
             t.RequestedParts.Clear();foreach(var request in requested)t.RequestedParts.Add(new(t.TicketId,request.Key,request.Value));
+=======
+            if(t.ApprovalStatus=="Approved"||t.PartsAllocated||t.Status is "Quality Testing" or "Ready for Pickup" or "Completed")
+            { Warn("The approved repair quote is locked after customer approval. Record work and quality checks in the repair status flow."); return; }
+            var available=CheckFixStore.Parts.Select(p=>$"{p.AssetTag} — {p.Name} (stock {p.Quantity})").Append("No replacement part").ToArray();
+            if(!ShowEntry("Diagnostics and repair quote",new EntryField("findings","Diagnostic findings","multiline",Initial:t.Findings),new EntryField("hours","Estimated labor hours","decimal",Minimum:0,Maximum:1000,Initial:t.LaborHours.ToString()),new EntryField("rate","Labor rate per hour","decimal",Minimum:0,Maximum:1000000,Initial:ShopStore.DefaultLaborRate.ToString()),new EntryField("sku","Replacement part","choice",available,Initial:available.Last()),new EntryField("qty","Part quantity","number",Minimum:1,Maximum:1000,Initial:"1")))return;
+            string findings=EntryValue("findings");if(string.IsNullOrWhiteSpace(findings))return;t.Findings=findings;
+            decimal hours=EntryDecimal("hours");if(hours<0){Warn("Hours cannot be negative.");return;}t.LaborHours=hours;t.LaborRate=EntryDecimal("rate");decimal estimate=t.DiagnosticFee+t.LaborTotal;
+            t.RequestedParts.Clear();
+            string selection=EntryValue("sku");if(selection!="No replacement part"){string sku=selection.Split(' ')[0];var p=CheckFixStore.FindPart(sku);int qty=EntryInt("qty");if(p==null||qty<1){Warn("Choose a valid replacement part and quantity.");return;}t.RequestedParts.Add(new(t.TicketId,p.AssetTag,qty));estimate+=p.Cost*qty;}
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
             t.ApprovedEstimate=estimate; t.ApprovalStatus="Pending Approval";t.QuoteApprovalBy="";t.QuoteApprovalAt=null;t.Status="Pending Approval";
             decimal requestedParts=t.RequestedParts.Sum(r=>(CheckFixStore.FindPart(r.Sku)?.Cost??0m)*r.Quantity);
             MessageBox.Show(this,$"Repair quote {t.TicketId}\nFindings: {t.Findings}\nParts: {requestedParts:C}\nLabor: {t.LaborTotal:C}\nDiagnostic fee: {t.DiagnosticFee:C}\nTotal estimate: {estimate:C}\nRecord the customer's decision before allocating parts or starting work.","Quote prepared",MessageBoxButtons.OK,MessageBoxIcon.Information);
@@ -367,6 +445,7 @@ public sealed partial class RetailOperationsForm : Form
         else RecordQuoteDecision(t);
     }
 
+<<<<<<< HEAD
     private void RecordRepairWork(RepairTicket ticket)
     {
         if(ticket.ApprovalStatus!="Approved"){Warn("Obtain customer approval before logging repair work.");return;}
@@ -386,6 +465,8 @@ public sealed partial class RetailOperationsForm : Form
         return string.IsNullOrWhiteSpace(existing)?entry:existing+Environment.NewLine+Environment.NewLine+entry;
     }
 
+=======
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
     private void RecordQuoteDecision(RepairTicket ticket)
     {
         if(ticket.ApprovalStatus!="Pending Approval"){Warn("This ticket has no pending customer quote approval.");return;}
@@ -439,6 +520,7 @@ public sealed partial class RetailOperationsForm : Form
         RecordQuoteDecision(t);
     }
 
+<<<<<<< HEAD
     private void PrintRepairJobSheet()
     {
         RepairTicket? ticket=SelectedRepair();
@@ -446,12 +528,18 @@ public sealed partial class RetailOperationsForm : Form
         ReceiptPrinter.ShowRepairJobSheet(this,ticket);
     }
 
+=======
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
     private void CompleteRepair()
     {
         var t=SelectedRepair();if(t==null)return;if(t.ApprovalStatus!="Approved"){Warn("Obtain customer approval before completing repair work.");return;}
         if(t.RequestedParts.Count > 0 && !t.PartsAllocated){Warn("Requested repair parts are not allocated yet. The job remains waiting for stock.");return;}
         if(t.Status is not ("In Repair" or "Quality Testing")){Warn("Ticket must be In Repair or Quality Testing.");return;}
+<<<<<<< HEAD
         if(!ShowEntry("Post-repair quality check",new EntryField("item","Test performed and result","text"),new EntryField("status","Next repair status","choice",new[]{"Quality Testing","Ready for Pickup"}),new EntryField("workNotes","Technician notes — Record repair or test observations.","multiline")))return;string item=EntryValue("item");if(string.IsNullOrWhiteSpace(item))return;t.TestChecklist.Add(item);t.WorkNotes=AppendWorkNote(t.WorkNotes,EntryValue("workNotes"));
+=======
+        if(!ShowEntry("Post-repair quality check",new EntryField("item","Test performed and result","text"),new EntryField("status","Next repair status","choice",new[]{"Quality Testing","Ready for Pickup"})))return;string item=EntryValue("item");if(string.IsNullOrWhiteSpace(item))return;t.TestChecklist.Add(item);
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
         string next=EntryValue("status");t.Status=next;
         if(next=="Ready for Pickup")MessageBox.Show(this,$"Ready for pickup\nTicket {t.TicketId}\nQuote total {t.Total:C}\nTest logged: {item}\nCollect the recorded payment before final completion.","Repair ready",MessageBoxButtons.OK,MessageBoxIcon.Information);
     }
@@ -468,6 +556,7 @@ public sealed partial class RetailOperationsForm : Form
     }
     private void RestockAction()
     {
+<<<<<<< HEAD
         EntryField[] fields =
         {
             new("sku", "Catalog part", "choice", CheckFixStore.Parts.Select(p => $"{p.AssetTag} — {p.Name}").ToArray()),
@@ -525,6 +614,10 @@ public sealed partial class RetailOperationsForm : Form
         part.Cost = unitCost;
         RecordStock(part, "Supplier Restock", qty, supplier.Split(' ')[0]);
         AllocateWaitingRepairParts();
+=======
+        if(!ShowEntry("Receive supplier restock",new EntryField("sku","Catalog part","choice",CheckFixStore.Parts.Select(p=>$"{p.AssetTag} — {p.Name}" ).ToArray()),new EntryField("supplier","Supplier","choice",ShopStore.Suppliers.Select(s=>$"{s.SupplierId} — {s.Name}").ToArray()),new EntryField("qty","Units received","number",Minimum:1,Maximum:100000,Initial:"1"),new EntryField("cost","Unit cost","decimal",Minimum:0,Maximum:100000000,Initial:"0")))return;
+        string sku=EntryValue("sku").Split(' ')[0];var p=CheckFixStore.FindPart(sku)!;string supplier=EntryValue("supplier");int qty=EntryInt("qty");decimal unitCost=EntryDecimal("cost");if(qty<1||unitCost<0)return;p.Quantity+=qty;p.Cost=unitCost;RecordStock(p,"Supplier Restock",qty,supplier.Split(' ')[0]);AllocateWaitingRepairParts();
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
     }
     private void ManageSupplierAction()
     {

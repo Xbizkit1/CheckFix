@@ -36,6 +36,7 @@ namespace CheckFix
                     ConfigureFeaturePreview("PC component repair and maintenance", "Track service history, availability holds, technicians, costs, and work performed.", "Report maintenance", "Start work", "Complete work", "Work order", "Asset SKU", "PC part", "Issue", "Assigned to", "Reported", "Scheduled", "Status", "Cost");
                     break;
                 case "PaymentManagementForm":
+<<<<<<< HEAD
                     ConfigureFeaturePreview("Payments and receipts", "Review customer payments and print retail or repair receipts.", "Record payment", "Print payment receipt", "Print purchase receipt", "Payment ID", "Sale or invoice", "Customer", "Date", "Amount", "Method", "Received by");
                     break;
                 case "ReportsDashboardForm":
@@ -49,6 +50,21 @@ namespace CheckFix
                     break;
                 case "UserManagementForm":
                     ConfigureFeaturePreview("Staff account management", "Create and manage staff access for the retail and repair shop.", "Create staff account", "Activate / suspend", "Staff roles", "User ID", "Username", "Name", "Role", "Department", "Status");
+=======
+                    ConfigureFeaturePreview("Payments and receipts", "Review late-fee balances and print checkout or payment receipts.", "Record late fee payment", "Print payment receipt", "Print checkout slip", "Payment ID", "Receipt", "Checkout", "Customer", "PC part", "Date", "Amount", "Method", "Received by");
+                    break;
+                case "ReportsDashboardForm":
+                    ConfigureFeaturePreview("PC parts reports and dashboard", "Inventory, reservations, active issues, overdue items, payments, and repair history.", "Refresh summaries", "Export CSV", "Report guide", "Report", "Period", "Count / value", "Summary");
+                    break;
+                case "ReservationCheckoutForm":
+                    ConfigureFeaturePreview("Part reservations and issues", "Review availability, customer eligibility, date conflicts, issue details, and receipts.", "Create request", "Approve / decline", "Check out / cancel", "Request", "Part SKU", "PC part", "Customer", "Pickup", "Return", "Status", "Issued", "Due");
+                    break;
+                case "ReturnConditionForm":
+                    ConfigureFeaturePreview("PC part returns and condition assessment", "Record return condition, accessories, late fees, and issue resolutions.", "Return in good condition", "Return with damage", "Review / resolve issue", "Checkout", "Asset SKU", "PC part", "Customer", "Due", "Checkout condition", "Return condition", "Status", "Late fee");
+                    break;
+                case "UserManagementForm":
+                    ConfigureFeaturePreview("User and borrower setup", "Manage staff access and register customer profiles.", "Create user account", "Activate / suspend", "Edit policies", "User ID", "Username", "Name", "Role", "Department", "Status");
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
                     break;
             }
         }

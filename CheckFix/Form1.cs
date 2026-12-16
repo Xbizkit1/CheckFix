@@ -28,6 +28,7 @@ public partial class Form1 : Form
         equipmentTab!.Resize += (_, _) => SizeProductCardHosts();
         LayoutDashboardMetrics();
         SizeProductCardHosts();
+<<<<<<< HEAD
         Button lowStockDetailsButton = new NeumorphicButton
         {
             Text = "View details",
@@ -37,6 +38,8 @@ public partial class Form1 : Form
         };
         lowStockDetailsButton.Click += (_, _) => ShowLowStockAlerts();
         overdueCard.Controls.Add(lowStockDetailsButton);
+=======
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
         if (LicenseManager.UsageMode == LicenseUsageMode.Designtime)
         {
             EquipmentItem preview = new("CPU-1001", "AMD Ryzen 7 7800X3D", "8-core AM5 desktop processor", "CPU", "AMD", "7800X3D", "Preview", DateTime.Today, 449m, "2028-12-31", "CPU shelf A1", "Sealed", "Available", 3);
@@ -116,7 +119,11 @@ public partial class Form1 : Form
         availableValue.Text = assets.Sum(a => a.Quantity).ToString();
         checkedOutValue.Text = ShopStore.Sales.Where(s => s.SoldAt.Date == DateTime.Today).Sum(s => s.Total).ToString("C0");
         maintenanceValue.Text = ShopStore.Repairs.Count(t => t.Status is not ("Completed" or "Cancelled")).ToString();
+<<<<<<< HEAD
         overdueValue.Text = LowStockParts().Count().ToString();
+=======
+        overdueValue.Text = assets.Count(a => a.Quantity <= a.ReorderThreshold).ToString();
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
         List<LoanRecord> visibleLoans = new();
         statusLabel.Text = $"CheckFix retail and repair shop  ·  {assets.Count} products  ·  {ShopStore.Customers.Count} customers  ·  {ShopStore.Repairs.Count} repair tickets";
         dashboardGrid.DataSource = null; dashboardGrid.DataSource = assets;
@@ -128,6 +135,7 @@ public partial class Form1 : Form
         BuildProductCards(equipmentCards, FilteredAssets());
     }
 
+<<<<<<< HEAD
     private IEnumerable<EquipmentItem> LowStockParts() => assets
         .Where(part => part.Quantity <= part.ReorderThreshold)
         .OrderBy(part => part.Quantity)
@@ -208,6 +216,8 @@ public partial class Form1 : Form
         }
     }
 
+=======
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
     private IEnumerable<LoanRecord> VisibleCheckouts()
     {
         return loans.ToList();

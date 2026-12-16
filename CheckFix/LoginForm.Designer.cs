@@ -13,6 +13,11 @@ partial class LoginForm
     private TextBox usernameTextBox = null!;
     private Label passwordLabel = null!;
     private TextBox passwordTextBox = null!;
+<<<<<<< HEAD
+=======
+    private Label roleLabel = null!;
+    private ComboBox roleComboBox = null!;
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
     private Button signInButton = null!;
     private Button exitButton = null!;
     private Label demoHintLabel = null!;
@@ -36,6 +41,11 @@ partial class LoginForm
         usernameTextBox = new TextBox();
         passwordLabel = new Label();
         passwordTextBox = new TextBox();
+<<<<<<< HEAD
+=======
+        roleLabel = new Label();
+        roleComboBox = new ComboBox();
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
         signInButton = new NeumorphicButton();
         exitButton = new NeumorphicButton();
         demoHintLabel = new Label();
@@ -85,6 +95,11 @@ partial class LoginForm
         loginCard.Controls.Add(usernameTextBox);
         loginCard.Controls.Add(passwordLabel);
         loginCard.Controls.Add(passwordTextBox);
+<<<<<<< HEAD
+=======
+        loginCard.Controls.Add(roleLabel);
+        loginCard.Controls.Add(roleComboBox);
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
         loginCard.Controls.Add(signInButton);
         loginCard.Controls.Add(exitButton);
         loginCard.Controls.Add(demoHintLabel);
@@ -148,14 +163,43 @@ partial class LoginForm
         passwordTextBox.Size = new Size(390, 32);
         passwordTextBox.TabIndex = 5;
         //
+<<<<<<< HEAD
+=======
+        // roleLabel
+        //
+        roleLabel.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+        roleLabel.Location = new Point(40, 264);
+        roleLabel.Name = "roleLabel";
+        roleLabel.Size = new Size(350, 22);
+        roleLabel.TabIndex = 6;
+        roleLabel.Text = "ACCOUNT TYPE";
+        //
+        // roleComboBox
+        //
+        roleComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
+        roleComboBox.Font = new Font("Segoe UI", 10F);
+        roleComboBox.Items.AddRange(new object[] { "Admin / Shop Manager", "Cashier / Sales Staff", "Technician" });
+        roleComboBox.Location = new Point(40, 289);
+        roleComboBox.Name = "roleComboBox";
+        roleComboBox.Size = new Size(390, 31);
+        roleComboBox.TabIndex = 7;
+        //
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
         // signInButton
         //
         signInButton.BackColor = Color.FromArgb(235, 240, 247);
         signInButton.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+<<<<<<< HEAD
         signInButton.Location = new Point(40, 285);
         signInButton.Name = "signInButton";
         signInButton.Size = new Size(240, 46);
         signInButton.TabIndex = 6;
+=======
+        signInButton.Location = new Point(40, 344);
+        signInButton.Name = "signInButton";
+        signInButton.Size = new Size(240, 46);
+        signInButton.TabIndex = 8;
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
         signInButton.Text = "Sign in";
         signInButton.UseVisualStyleBackColor = false;
         signInButton.Click += signInButton_Click;
@@ -163,21 +207,36 @@ partial class LoginForm
         // exitButton
         //
         exitButton.BackColor = Color.FromArgb(235, 240, 247);
+<<<<<<< HEAD
         exitButton.Location = new Point(300, 285);
         exitButton.Name = "exitButton";
         exitButton.Size = new Size(130, 46);
         exitButton.TabIndex = 7;
+=======
+        exitButton.Location = new Point(300, 344);
+        exitButton.Name = "exitButton";
+        exitButton.Size = new Size(130, 46);
+        exitButton.TabIndex = 9;
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
         exitButton.Text = "Exit";
         exitButton.UseVisualStyleBackColor = false;
         exitButton.Click += exitButton_Click;
         //
         // demoHintLabel
         //
+<<<<<<< HEAD
         demoHintLabel.Location = new Point(40, 350);
         demoHintLabel.Name = "demoHintLabel";
         demoHintLabel.Size = new Size(390, 42);
         demoHintLabel.TabIndex = 10;
         demoHintLabel.Text = "Your name and access role come from your staff account.";
+=======
+        demoHintLabel.Location = new Point(40, 405);
+        demoHintLabel.Name = "demoHintLabel";
+        demoHintLabel.Size = new Size(390, 42);
+        demoHintLabel.TabIndex = 10;
+        demoHintLabel.Text = "Demo: manager, staff, tech\r\nPassword: checkfix123";
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
         demoHintLabel.TextAlign = ContentAlignment.MiddleCenter;
         //
         // LoginForm

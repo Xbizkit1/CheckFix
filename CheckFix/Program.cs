@@ -3,7 +3,10 @@ using CheckFix.Services;
 
 namespace CheckFix
 {
+<<<<<<< HEAD
     /// <summary>Configures persistence, authenticates the user, and launches the main workspace.</summary>
+=======
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
     internal static class Program
     {
         /// <summary>
@@ -15,6 +18,7 @@ namespace CheckFix
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
+<<<<<<< HEAD
             if (!MySqlPersistence.IsConfigured)
             {
                 MessageBox.Show("Set CHECKFIX_MYSQL to a MySQL connection string for the checkfix database before starting the app.",
@@ -22,6 +26,13 @@ namespace CheckFix
                 return;
             }
             CheckFixManager manager = new(new MySqlCheckFixContext());
+=======
+            CheckFixStore.EnsureSeeded();
+
+            CheckFixManager manager = MySqlPersistence.IsConfigured
+                ? new CheckFixManager(new MySqlCheckFixContext())
+                : new CheckFixManager(new InMemoryCheckFixRepository());
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
             try
             {
                 await manager.InitializeAsync();
@@ -29,11 +40,22 @@ namespace CheckFix
             catch (Exception ex)
             {
                 MySqlPersistence.MarkReady(false);
+<<<<<<< HEAD
                 MessageBox.Show("MySQL could not be initialized. The application cannot continue without the checkfix database.\n\n" + ex.Message,
                     "MySQL connection failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             if (CheckFixStore.Users.Count == 0 && !await CreateFirstManagerAsync()) return;
+=======
+                if (manager.IsPersistent)
+                {
+                    MessageBox.Show("MySQL could not be initialized. The app will continue in temporary in-memory mode.\n\n" + ex.Message,
+                        "MySQL connection failed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    manager = new CheckFixManager(new InMemoryCheckFixRepository());
+                    await manager.InitializeAsync();
+                }
+            }
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
             CheckFixManager.Use(manager);
 
             using LoginForm login = new();
@@ -45,6 +67,7 @@ namespace CheckFix
                 catch (Exception ex) { MessageBox.Show("The latest changes could not be saved to MySQL.\n\n" + ex.Message, "Database save failed", MessageBoxButtons.OK, MessageBoxIcon.Error); }
             }
         }
+<<<<<<< HEAD
 
         private static async Task<bool> CreateFirstManagerAsync()
         {
@@ -84,5 +107,7 @@ namespace CheckFix
             }
             return true;
         }
+=======
+>>>>>>> a1123f4e5745edb4f61c8e0d5bdecad1fbaf9721
     }
 }
