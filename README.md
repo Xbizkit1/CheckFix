@@ -1,7 +1,5 @@
 # CheckFix PC Parts Retail and Repair
 
-<<<<<<< HEAD
-CheckFix is a C# WinForms application for a PC parts retail store and repair shop, based on *Project 8: PC Parts Buy and Repair*. The active workflows cover staff access, customer profiles, point of sale, buybacks, inventory, and customer device repair. Customers are registered and tracked as customers; there is no borrower registration or lending workflow in the active app.
 =======
 CheckFix is a C# WinForms prototype for a PC parts retail store and repair shop, based on *Project 8: PC Parts Buy and Repair*. It replaces the former checkout/borrowing workflow with point of sale, customer buyback, and customer device repair workflows.
 
